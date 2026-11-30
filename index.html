@@ -11,12 +11,10 @@
 </head>
 <body>
 
-  <!-- Barra de aviso superior -->
   <div class="topbar">
     FRETE GRÁTIS ACIMA DE R$ 199,90 • ENVIAMOS PARA TODO O BRASIL
   </div>
 
-  <!-- Cabeçalho -->
   <header class="header">
     <div class="container header-inner">
       <button class="logo" onclick="showPage('home')">VIBE COMPANY</button>
@@ -39,12 +37,12 @@
     <!-- PÁGINA: INÍCIO -->
     <section id="home" class="page active">
       <div class="hero">
-        <span class="hero-tag">NOVA COLEÇÃO • STAR</span>
+        <span class="hero-tag">NOVA COLEÇÃO • ARARA INTERATIVA</span>
         <h1>VISTA SUA VIBE</h1>
-        <p>Modelagem streetwear, algodão 100% e acabamento premium.</p>
+        <p>Escolha a categoria ou navegue pelas araras de Promoção, Regata, Camisa Básica, Moletom e Streetwear.</p>
         <div class="hero-actions">
-          <button class="btn btn-white" onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">
-            VER COLEÇÃO
+          <button class="btn btn-white" onclick="scrollToCategory('cat-promocao')">
+            VER ARARAS
           </button>
           <button class="btn btn-outline-white" onclick="showPage('promo')">
             OFERTAS ATÉ 30% OFF
@@ -52,31 +50,17 @@
         </div>
       </div>
 
-      <!-- Diferenciais -->
-      <div class="benefits">
-        <div class="benefit-item">
-          <strong>100% Algodão Premium</strong>
-          <span>Conforto térmico e toque macio</span>
-        </div>
-        <div class="benefit-item">
-          <strong>Troca Fácil</strong>
-          <span>Até 7 dias após o recebimento</span>
-        </div>
-        <div class="benefit-item">
-          <strong>Atendimento Direto</strong>
-          <span>Tire dúvidas e finalize no WhatsApp</span>
-        </div>
+      <!-- Barra de atalho rápido para as 5 categorias -->
+      <div class="category-pills" id="categoryPills">
+        <button type="button" class="pill active" data-target="cat-promocao" onclick="scrollToCategory('cat-promocao', this)">Promoção</button>
+        <button type="button" class="pill" data-target="cat-regata" onclick="scrollToCategory('cat-regata', this)">Regata</button>
+        <button type="button" class="pill" data-target="cat-basica" onclick="scrollToCategory('cat-basica', this)">Camisa Básica</button>
+        <button type="button" class="pill" data-target="cat-moletom" onclick="scrollToCategory('cat-moletom', this)">Moletom</button>
+        <button type="button" class="pill" data-target="cat-streetwear" onclick="scrollToCategory('cat-streetwear', this)">Streetwear</button>
       </div>
 
-      <div id="catalogo" class="section-header">
-        <div>
-          <h2>Best Sellers</h2>
-          <p>As peças mais pedidas da loja</p>
-        </div>
-      </div>
-
-      <!-- Grade gerada automaticamente pelo script.js -->
-      <div id="bestSellersGrid" class="grid"></div>
+      <!-- As 5 araras/seções serão renderizadas aqui pelo script.js -->
+      <div id="categoriesContainer"></div>
     </section>
 
     <!-- PÁGINA: DETALHES DO PRODUTO -->
@@ -85,7 +69,7 @@
 
       <div class="product-detail">
         <div id="detailImg" class="img-big black">
-          <span class="shirt-icon">👕</span>
+          <span class="shirt-icon" id="detailIcon">👕</span>
           <span id="detailColorTag" class="color-tag">PRETO</span>
         </div>
 
@@ -100,7 +84,7 @@
           </div>
 
           <p id="detailDesc" class="detail-desc">
-            Camiseta básica com caimento estruturado, gola em ribana canelada reforçada e tecido encorpado que não desbota fácil.
+            Camiseta básica com caimento estruturado, gola em ribana canelada reforçada e tecido encorpado.
           </p>
 
           <div class="size-selector">
@@ -129,17 +113,9 @@
       <div class="hero hero-promo">
         <span class="hero-tag">TEMPO LIMITADO</span>
         <h1>ATÉ 30% OFF</h1>
-        <p>Aproveite condições especiais nas cores clássicas da Vibe Company.</p>
+        <p>Peças selecionadas com desconto especial da Vibe Company.</p>
       </div>
-
-      <div class="section-header">
-        <div>
-          <h2>Ofertas da Semana</h2>
-          <p>Estoque promocional sujeito à disponibilidade</p>
-        </div>
-      </div>
-
-      <div id="promoGrid" class="grid"></div>
+      <div id="promoRackContainer"></div>
     </section>
 
     <!-- PÁGINA: CARRINHO -->
@@ -201,7 +177,7 @@
       <div class="hero">
         <span class="hero-tag">NOSSA HISTÓRIA</span>
         <h1>NOSSA VIBE</h1>
-        <p>Nascida em Limoeiro do Ajuru - Pará, levando estilo minimalista e qualidade para todo o Brasil.</p>
+        <p>Nascida em Cametá - Pará, levando estilo minimalista e qualidade para todo o Brasil.</p>
       </div>
 
       <div class="about-grid">
@@ -211,14 +187,14 @@
         </div>
         <div class="about-card">
           <h3>Envio para todo o Brasil</h3>
-          <p>Entregamos rápido em Limoeiro do Ajuru e enviamos via Correios ou transportadora para qualquer cidade do país.</p>
+          <p>Entregamos rápido em Cametá e enviamos via Correios ou transportadora para qualquer cidade do país.</p>
         </div>
         <div class="about-card">
           <h3>Canais Oficiais</h3>
           <p>
             <strong>Instagram:</strong> @vibecompany<br>
             <strong>E-mail:</strong> contato@vibecompany.com.br<br>
-            <strong>Localização:</strong> Limoeiro do Ajuru - PA
+            <strong>Localização:</strong> Cametá - PA
           </p>
           <button class="btn btn-green" onclick="openDirectWhatsApp()">FALAR NO WHATSAPP</button>
         </div>
@@ -230,11 +206,10 @@
   <footer class="footer">
     <div class="container footer-inner">
       <strong>VIBE COMPANY</strong>
-      <span>Limoeiro do Ajuru - Pará • Todos os direitos reservados</span>
+      <span>Cametá - Pará • Todos os direitos reservados</span>
     </div>
   </footer>
 
-  <!-- Notificação flutuante -->
   <div id="toast" class="toast"></div>
 
   <script src="script.js"></script>
