@@ -39,7 +39,7 @@
       <div class="hero">
         <span class="hero-tag">NOVA COLEÇÃO • ARARA INTERATIVA</span>
         <h1>VISTA SUA VIBE</h1>
-        <p>Escolha a categoria ou navegue pelas araras de Promoção, Regata, Camisa Básica, Moletom e Streetwear.</p>
+        <p>Navegue pelas araras de Promoção, Regata, Camisa Básica, Moletom e Streetwear.</p>
         <div class="hero-actions">
           <button class="btn btn-white" onclick="scrollToCategory('cat-promocao')">
             VER ARARAS
@@ -50,7 +50,7 @@
         </div>
       </div>
 
-      <!-- Barra de atalho rápido para as 5 categorias -->
+      <!-- Atalho das 5 categorias -->
       <div class="category-pills" id="categoryPills">
         <button type="button" class="pill active" data-target="cat-promocao" onclick="scrollToCategory('cat-promocao', this)">Promoção</button>
         <button type="button" class="pill" data-target="cat-regata" onclick="scrollToCategory('cat-regata', this)">Regata</button>
@@ -59,7 +59,7 @@
         <button type="button" class="pill" data-target="cat-streetwear" onclick="scrollToCategory('cat-streetwear', this)">Streetwear</button>
       </div>
 
-      <!-- As 5 araras/seções serão renderizadas aqui pelo script.js -->
+      <!-- As 5 araras serão renderizadas aqui -->
       <div id="categoriesContainer"></div>
     </section>
 
@@ -68,23 +68,20 @@
       <button class="back-btn" onclick="showPage('home')">← Voltar para a loja</button>
 
       <div class="product-detail">
-        <div id="detailImg" class="img-big black">
-          <span class="shirt-icon" id="detailIcon">👕</span>
-          <span id="detailColorTag" class="color-tag">PRETO</span>
-        </div>
+        <div id="detailVisual" class="detail-visual"></div>
 
         <div class="detail-info">
-          <span id="detailBadge" class="detail-tag">BEST SELLER</span>
+          <span id="detailBadge" class="detail-tag">BÁSICA</span>
           <h1 id="detailName">Camisa Basic Preta</h1>
           <div class="rating">⭐⭐⭐⭐⭐ <span>(127 avaliações verificadas)</span></div>
 
           <div class="detail-prices">
-            <span id="detailOldPrice" class="old" style="display:none;"></span>
+            <span id="detailOldPrice" class="old big-old" style="display:none;"></span>
             <span id="detailPrice" class="price big">R$ 119,90</span>
           </div>
 
           <p id="detailDesc" class="detail-desc">
-            Camiseta básica com caimento estruturado, gola em ribana canelada reforçada e tecido encorpado.
+            Camisa básica com emblema VANDER COMPANY ao peito, costura reforçada e ótimo caimento.
           </p>
 
           <div class="size-selector">
@@ -159,7 +156,7 @@
             </select>
 
             <label for="deliveryCity">Cidade / Bairro para entrega</label>
-            <input type="text" id="deliveryCity" placeholder="Ex: Cametá - Centro">
+            <input type="text" id="deliveryCity" placeholder="Ex: Limoeiro do Ajuru - Centro">
           </div>
 
           <button class="btn btn-green" onclick="checkoutWhatsApp()">
@@ -177,24 +174,24 @@
       <div class="hero">
         <span class="hero-tag">NOSSA HISTÓRIA</span>
         <h1>NOSSA VIBE</h1>
-        <p>Nascida em Cametá - Pará, levando estilo minimalista e qualidade para todo o Brasil.</p>
+        <p>Levando estilo autêntico, conforto e qualidade para todo o Brasil.</p>
       </div>
 
       <div class="about-grid">
         <div class="about-card">
           <h3>Qualidade em cada detalhe</h3>
-          <p>Trabalhamos com tecidos selecionados, costura reforçada ombro a ombro e modelagem pensada para durar no dia a dia.</p>
+          <p>Tecidos selecionados, acabamento reforçado e modelagem pensada para o dia a dia.</p>
         </div>
         <div class="about-card">
           <h3>Envio para todo o Brasil</h3>
-          <p>Entregamos rápido em Cametá e enviamos via Correios ou transportadora para qualquer cidade do país.</p>
+          <p>Atendimento direto e envio para várias regiões com agilidade e segurança.</p>
         </div>
         <div class="about-card">
           <h3>Canais Oficiais</h3>
           <p>
             <strong>Instagram:</strong> @vibecompany<br>
             <strong>E-mail:</strong> contato@vibecompany.com.br<br>
-            <strong>Localização:</strong> Cametá - PA
+            <strong>Localização:</strong> Pará - Brasil
           </p>
           <button class="btn btn-green" onclick="openDirectWhatsApp()">FALAR NO WHATSAPP</button>
         </div>
@@ -206,7 +203,7 @@
   <footer class="footer">
     <div class="container footer-inner">
       <strong>VIBE COMPANY</strong>
-      <span>Cametá - Pará • Todos os direitos reservados</span>
+      <span>Pará • Brasil • Todos os direitos reservados</span>
     </div>
   </footer>
 
