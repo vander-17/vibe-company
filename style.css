@@ -30,7 +30,7 @@ html, body {
 
 .container {
   width: 100%;
-  max-width: 1220px;
+  max-width: 1240px;
   margin: 0 auto;
   padding: 0 16px;
 }
@@ -50,7 +50,7 @@ html, body {
 /* Header fixo responsivo */
 .header {
   width: 100%;
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
   position: sticky;
@@ -141,7 +141,7 @@ html, body {
 /* Páginas */
 .page {
   display: none;
-  padding: 20px 0 56px;
+  padding: 20px 0 64px;
   min-height: calc(100vh - 160px);
 }
 
@@ -202,7 +202,7 @@ html, body {
   gap: 8px;
   overflow-x: auto;
   padding-bottom: 8px;
-  margin-bottom: 28px;
+  margin-bottom: 24px;
   scrollbar-width: none;
 }
 
@@ -231,7 +231,7 @@ html, body {
 
 /* Seção de cada Categoria */
 .category-section {
-  padding: 20px 0 34px;
+  padding: 18px 0 32px;
   border-bottom: 1px solid #eeeeee;
   margin-bottom: 24px;
   scroll-margin-top: 115px;
@@ -246,7 +246,7 @@ html, body {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .section-header h2 {
@@ -287,30 +287,33 @@ html, body {
   border-color: var(--black);
 }
 
-/* ARARA HORIZONTAL INTERATIVA */
+/* ARARA HORIZONTAL INTERATIVA SEM CORTE NA BASE */
 .rack-stage {
   position: relative;
   background: var(--rack-bg);
-  border-radius: 20px;
-  padding: 24px 0 28px;
-  overflow: hidden;
+  border-radius: 22px;
+  padding: 28px 0 42px;
+  overflow: visible;
 }
 
 .rack-bar {
   position: relative;
-  height: 3px;
-  background: linear-gradient(90deg, transparent 0%, #c4c4c9 15%, #c4c4c9 85%, transparent 100%);
-  margin: 0 20px;
+  height: 4px;
+  background: linear-gradient(90deg, #d4d4d8 0%, #9ca3af 50%, #d4d4d8 100%);
+  border-radius: 999px;
+  margin: 0 24px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
 }
 
 .rack-track {
   display: flex;
   align-items: flex-start;
-  gap: 20px;
+  gap: 18px;
   overflow-x: auto;
+  overflow-y: visible;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
-  padding: 0 36px 14px;
+  padding: 0 28px 24px;
   scrollbar-width: none;
 }
 
@@ -329,90 +332,146 @@ html, body {
   text-align: center;
   cursor: pointer;
   transform-origin: top center;
-  transform: translateY(-2px) scale(0.93);
-  filter: blur(0.3px);
-  opacity: 0.75;
-  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, filter 0.3s ease;
+  transform: translateY(0) scale(0.95);
+  opacity: 0.84;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
 }
 
 .hanger-item.active,
 .hanger-item:hover {
-  transform: translateY(2px) scale(1.08);
-  filter: blur(0);
+  transform: translateY(4px) scale(1.03);
   opacity: 1;
-  z-index: 5;
+  z-index: 10;
 }
 
-.hanger-hook {
-  width: 14px;
-  height: 14px;
-  border: 2px solid #71717a;
-  border-bottom: none;
-  border-radius: 12px 12px 0 0;
-  margin-top: -15px;
+/* Cabide realista encaixado no trilho */
+.realistic-hanger {
+  width: 92px;
+  height: 30px;
+  margin-top: -6px;
+  margin-bottom: -14px;
   position: relative;
+  z-index: 4;
+  pointer-events: none;
+  transition: transform 0.28s ease;
 }
 
-.hanger-hook::after {
-  content: "";
-  position: absolute;
-  bottom: -5px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 28px;
-  height: 2px;
-  background: #71717a;
-  border-radius: 999px;
+.hanger-item.active .realistic-hanger,
+.hanger-item:hover .realistic-hanger {
+  transform: scale(1.04);
 }
 
+.realistic-hanger svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.16));
+}
+
+/* Área visual da peça */
 .garment-visual {
   width: 165px;
-  height: 155px;
-  margin-top: 6px;
+  height: 148px;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
-  transition: transform 0.3s ease;
+  overflow: hidden;
+  border-radius: 10px;
 }
 
 .hanger-item.active .garment-visual,
 .hanger-item:hover .garment-visual {
-  animation: gentleSway 1.6s ease-in-out;
+  animation: gentleSwing 1.4s ease-in-out;
 }
 
-@keyframes gentleSway {
+@keyframes gentleSwing {
   0% { transform: rotate(0deg); }
-  25% { transform: rotate(-2deg); }
-  65% { transform: rotate(1.6deg); }
+  30% { transform: rotate(-1.6deg); }
+  70% { transform: rotate(1.3deg); }
   100% { transform: rotate(0deg); }
 }
 
-.garment-visual img,
+/* Imagem com suporte a alternar Frente (esquerda) / Costas (direita) */
+.garment-visual img.photo-view {
+  width: 200%;
+  max-width: none;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.14));
+}
+
+.garment-visual img.photo-view.show-back {
+  transform: translateX(-50%);
+}
+
 .garment-svg {
   width: 100%;
   height: 100%;
   object-fit: contain;
   display: block;
-  filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.14));
+  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.14));
 }
 
 .promo-tag-floating {
   position: absolute;
-  top: 2px;
-  right: 2px;
+  top: 4px;
+  left: 4px;
   background: var(--red);
   color: #fff;
   font-size: 9px;
   font-weight: 800;
-  padding: 3px 7px;
+  padding: 2px 7px;
   border-radius: 999px;
   letter-spacing: 0.4px;
-  z-index: 2;
+  z-index: 3;
 }
 
+/* Seletor Frente / Costas ao passar o mouse ou focar na peça */
+.view-toggle-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px;
+  margin-top: 6px;
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.hanger-item:hover .view-toggle-bar,
+.hanger-item.active .view-toggle-bar {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.view-toggle-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: 0.18s;
+}
+
+.view-toggle-btn.active {
+  background: var(--black);
+  color: #fff;
+}
+
+/* Informações abaixo da peça */
 .garment-meta {
-  margin-top: 8px;
+  margin-top: 6px;
   width: 100%;
 }
 
@@ -420,7 +479,7 @@ html, body {
   font-size: 11px;
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.6px;
+  letter-spacing: 0.5px;
   color: var(--black);
   white-space: nowrap;
   overflow: hidden;
@@ -448,16 +507,9 @@ html, body {
 }
 
 .garment-actions {
-  margin-top: 8px;
-  opacity: 0.5;
-  transition: opacity 0.25s ease;
+  margin-top: 7px;
   width: 100%;
-  max-width: 152px;
-}
-
-.hanger-item.active .garment-actions,
-.hanger-item:hover .garment-actions {
-  opacity: 1;
+  max-width: 158px;
 }
 
 .mini-sizes {
@@ -471,7 +523,7 @@ html, body {
   padding: 4px 0;
   font-size: 10px;
   font-weight: 700;
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.95);
   border: 1px solid #d4d4d8;
   border-radius: 5px;
   color: var(--black);
@@ -534,23 +586,66 @@ html, body {
   gap: 24px;
 }
 
-.detail-visual {
-  height: 290px;
+.detail-visual-box {
   border-radius: 16px;
   background: #f4f4f5;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.detail-visual {
+  width: 220px;
+  height: 200px;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
 }
 
-.detail-visual img,
-.detail-visual .garment-svg {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
+.detail-visual img.photo-view {
+  width: 200%;
+  max-width: none;
+  height: 100%;
   object-fit: contain;
+  transition: transform 0.35s ease;
+}
+
+.detail-visual img.photo-view.show-back {
+  transform: translateX(-50%);
+}
+
+.detail-visual .garment-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.detail-side-switch {
+  display: inline-flex;
+  gap: 6px;
+  background: #fff;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+
+.detail-side-switch button {
+  border: none;
+  background: transparent;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.detail-side-switch button.active {
+  background: var(--black);
+  color: #fff;
 }
 
 .detail-tag {
@@ -611,7 +706,7 @@ html, body {
 }
 
 .cart-thumb {
-  width: 60px;
+  width: 64px;
   height: 58px;
   border-radius: 10px;
   background: #f0f0f2;
@@ -619,14 +714,19 @@ html, body {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  overflow: hidden;
   padding: 4px;
 }
 
-.cart-thumb img,
-.cart-thumb .garment-svg {
+.cart-thumb img {
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+.cart-thumb .garment-svg {
+  width: 100%;
+  height: 100%;
 }
 
 .cart-item-info { flex: 1; min-width: 0; }
@@ -772,11 +872,12 @@ html, body {
   .nav-link { flex: initial; padding: 8px 14px; font-size: 14px; }
   .cart-trigger { padding: 9px 15px; font-size: 13px; }
 
-  .category-section { scroll-margin-top: 85px; padding: 26px 0 38px; }
-  .rack-stage { padding: 28px 0 34px; }
-  .rack-track { gap: 24px; padding: 0 48px 16px; justify-content: center; }
-  .hanger-item { flex: 0 0 205px; }
-  .garment-visual { width: 185px; height: 170px; }
+  .category-section { scroll-margin-top: 85px; padding: 24px 0 36px; }
+  .rack-stage { padding: 30px 0 46px; }
+  .rack-track { gap: 22px; padding: 0 36px 26px; justify-content: center; }
+  .hanger-item { flex: 0 0 210px; }
+  .realistic-hanger { width: 104px; height: 34px; margin-bottom: -16px; }
+  .garment-visual { width: 185px; height: 162px; }
 
   .hero { padding: 56px 40px; }
   .hero h1 { font-size: 40px; }
@@ -787,8 +888,8 @@ html, body {
 }
 
 @media (min-width: 1024px) {
-  .hanger-item { flex: 0 0 220px; }
-  .garment-visual { width: 200px; height: 180px; }
+  .hanger-item { flex: 0 0 228px; }
+  .garment-visual { width: 205px; height: 175px; }
 
   .product-detail {
     grid-template-columns: 1fr 1fr;
@@ -797,6 +898,6 @@ html, body {
     align-items: center;
   }
 
-  .detail-visual { height: 390px; }
+  .detail-visual { width: 270px; height: 240px; }
   .cart-layout { grid-template-columns: 1.6fr 1fr; align-items: start; }
 }
