@@ -11,71 +11,98 @@
 </head>
 <body>
 
-  <header class="site-header">
-    <div class="container site-header-inner">
-      <button type="button" class="brand-logo" onclick="showPage('home')">VIBE COMPANY</button>
+  <div class="topbar">VIBE COMPANY • ARARA INTERATIVA • ATENDIMENTO DIRETO NO WHATSAPP</div>
 
-      <nav class="main-nav">
-        <button type="button" class="main-nav-btn active" data-page="home" onclick="showPage('home')">Araras</button>
-        <button type="button" class="main-nav-btn" data-page="promo" onclick="showPage('promo')">Promoção</button>
-        <button type="button" class="main-nav-btn" data-page="about" onclick="showPage('about')">Sobre</button>
+  <header class="header">
+    <div class="container header-inner">
+      <button type="button" class="logo" onclick="showPage('home')">VIBE COMPANY</button>
+
+      <nav class="nav">
+        <button type="button" class="nav-link active" data-page="home" onclick="showPage('home')">Loja</button>
+        <button type="button" class="nav-link" data-page="promo" onclick="showPage('promo')">Promoções</button>
+        <button type="button" class="nav-link" data-page="about" onclick="showPage('about')">Sobre</button>
       </nav>
 
-      <button type="button" class="cart-pill" onclick="showPage('cart')">
+      <button type="button" class="cart-trigger" onclick="showPage('cart')">
         <span>Carrinho</span>
-        <strong id="cartCount">0</strong>
+        <span class="cart-badge" id="cartCount">0</span>
       </button>
     </div>
   </header>
 
   <main class="container">
 
-    <!-- PÁGINA PRINCIPAL: 5 ARARAS POR CATEGORIA -->
+    <!-- PÁGINA PRINCIPAL -->
     <section id="home" class="page active">
-      <div class="cat-bar" id="categoryBar">
-        <button type="button" class="cat-chip active" onclick="scrollToRack('cat-promocao', this)">Promoção</button>
-        <button type="button" class="cat-chip" onclick="scrollToRack('cat-regata', this)">Regata</button>
-        <button type="button" class="cat-chip" onclick="scrollToRack('cat-basica', this)">Camisa Básica</button>
-        <button type="button" class="cat-chip" onclick="scrollToRack('cat-moletom', this)">Moletom</button>
-        <button type="button" class="cat-chip" onclick="scrollToRack('cat-streetwear', this)">Streetwear</button>
+      <div class="hero">
+        <span class="hero-tag">DROP VIBE COMPANY</span>
+        <h1>ARARA INTERATIVA</h1>
+        <p>Passe o mouse ou arraste nas araras, escolha o tamanho e clique na peça para ver Frente e Verso em destaque.</p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-white" onclick="scrollToCategory('cat-basica')">VER CAMISAS BÁSICAS</button>
+          <button type="button" class="btn btn-outline-white" onclick="showPage('promo')">VER PROMOÇÕES</button>
+        </div>
       </div>
 
-      <div id="racksContainer"></div>
+      <div class="category-pills">
+        <button type="button" class="pill active" onclick="scrollToCategory('cat-promocao', this)">Promoção</button>
+        <button type="button" class="pill" onclick="scrollToCategory('cat-regata', this)">Regata</button>
+        <button type="button" class="pill" onclick="scrollToCategory('cat-basica', this)">Camisa Básica</button>
+        <button type="button" class="pill" onclick="scrollToCategory('cat-moletom', this)">Moletom</button>
+        <button type="button" class="pill" onclick="scrollToCategory('cat-streetwear', this)">Streetwear</button>
+      </div>
+
+      <div id="categoriesContainer"></div>
     </section>
 
-    <!-- MODO FOCO NA PEÇA (IGUAL AO VÍDEO QUANDO CLICA NA ROUPA) -->
-    <section id="spotlight" class="page">
-      <div class="spotlight-top">
-        <button type="button" class="link-back" onclick="showPage('home')">← Voltar para a arara</button>
-      </div>
+    <!-- MODO FOCO / DETALHES DA PEÇA (COM FRONT / BACK E VARIANTES AO LADO) -->
+    <section id="produto" class="page">
+      <button type="button" class="back-btn" onclick="showPage('home')">← Voltar para as araras</button>
 
-      <div class="spotlight-stage">
-        <div class="spotlight-center">
-          <div class="spotlight-hook"></div>
-          <div id="spotlightGarment" class="spotlight-garment"></div>
+      <div class="product-detail">
+        <div class="detail-visual-box">
+          <div class="detail-hanger-pin"></div>
+          <div id="detailVisual" class="detail-visual"></div>
 
-          <div class="spotlight-variants" id="spotlightVariants"></div>
+          <div class="detail-variants" id="detailVariants"></div>
 
-          <h1 id="spotlightTitle" class="spotlight-title">CAMISA BASIC PRETA</h1>
-          <div id="spotlightPrice" class="spotlight-price">R$ 119,90</div>
+          <div class="side-switch" id="detailSideSwitch">
+            <span class="side-thumb" id="detailSideThumb"></span>
+            <button type="button" class="side-option active" data-side="front" onclick="setDetailSide('front')">FRONT</button>
+            <button type="button" class="side-option" data-side="back" onclick="setDetailSide('back')">BACK</button>
+          </div>
+        </div>
 
-          <!-- Chave deslizante FRONT / BACK igual ao vídeo -->
-          <div class="side-switch" id="sideSwitch">
-            <span class="side-thumb" id="sideThumb"></span>
-            <button type="button" class="side-option active" data-side="front" onclick="setSpotlightSide('front')">FRONT</button>
-            <button type="button" class="side-option" data-side="back" onclick="setSpotlightSide('back')">BACK</button>
+        <div class="detail-info">
+          <span id="detailBadge" class="detail-tag">BÁSICA</span>
+          <h1 id="detailName">Camisa Basic Preta</h1>
+          <div class="rating">★★★★★ <span>(127 avaliações verificadas)</span></div>
+
+          <div class="detail-prices">
+            <span id="detailOldPrice" class="old big-old" style="display:none;"></span>
+            <span id="detailPrice" class="price big">R$ 119,90</span>
           </div>
 
-          <div class="spotlight-sizes" id="spotlightSizes">
-            <button type="button" onclick="setSpotlightSize('P', this)">P</button>
-            <button type="button" onclick="setSpotlightSize('M', this)">M</button>
-            <button type="button" class="active" onclick="setSpotlightSize('G', this)">G</button>
-            <button type="button" onclick="setSpotlightSize('GG', this)">GG</button>
+          <p id="detailDesc" class="detail-desc">
+            Camisa básica V Company com costura reforçada, ótimo caimento e opção de visualizar frente e verso.
+          </p>
+
+          <div class="size-selector">
+            <div class="size-header">
+              <span>Selecione o tamanho:</span>
+              <span class="size-guide">Modelagem regular</span>
+            </div>
+            <div class="sizes" id="detailSizes">
+              <button type="button" onclick="selectDetailSize(this, 'P')">P</button>
+              <button type="button" onclick="selectDetailSize(this, 'M')">M</button>
+              <button type="button" class="active" onclick="selectDetailSize(this, 'G')">G</button>
+              <button type="button" onclick="selectDetailSize(this, 'GG')">GG</button>
+            </div>
           </div>
 
-          <div class="spotlight-actions">
-            <button type="button" class="btn-dark" id="spotlightAddBtn">ADICIONAR AO CARRINHO</button>
-            <button type="button" class="btn-wa" id="spotlightWaBtn">PEDIR NO WHATSAPP</button>
+          <div class="detail-buttons">
+            <button type="button" class="btn btn-black" id="detailAddBtn">ADICIONAR AO CARRINHO</button>
+            <button type="button" class="btn btn-green" id="detailWhatsBtn">COMPRAR PELO WHATSAPP</button>
           </div>
         </div>
       </div>
@@ -83,40 +110,47 @@
 
     <!-- PÁGINA PROMOÇÕES -->
     <section id="promo" class="page">
+      <div class="hero hero-promo">
+        <span class="hero-tag">OFERTAS ESPECIAIS</span>
+        <h1>PROMOÇÕES DA SEMANA</h1>
+        <p>Descontos especiais na arara promocional. Clique em qualquer peça para ver detalhes e verso.</p>
+      </div>
       <div id="promoRackContainer"></div>
     </section>
 
     <!-- PÁGINA CARRINHO -->
     <section id="cart" class="page">
-      <div class="section-top">
-        <h2>Seu Carrinho</h2>
-        <p>Finalize seu pedido direto no WhatsApp</p>
+      <div class="section-header">
+        <div>
+          <h2>Seu Carrinho</h2>
+          <p>Confira os itens e finalize direto no WhatsApp da loja</p>
+        </div>
       </div>
 
-      <div class="cart-grid">
+      <div class="cart-layout">
         <div id="cartItems"></div>
 
-        <aside class="cart-box">
-          <h3>Resumo</h3>
-          <div class="cart-row">
+        <aside class="cart-summary">
+          <h3>Resumo do Pedido</h3>
+          <div class="summary-row">
             <span>Subtotal</span>
             <strong id="subtotal">R$ 0,00</strong>
           </div>
-          <div class="cart-row">
+          <div class="summary-row">
             <span>Frete</span>
             <strong id="shippingText">A calcular</strong>
           </div>
-          <div class="cart-divider"></div>
-          <div class="cart-row total-row">
+          <div class="summary-divider"></div>
+          <div class="summary-row total-price">
             <span>Total</span>
             <strong id="total">R$ 0,00</strong>
           </div>
 
-          <div class="form-stack">
+          <div class="checkout-fields">
             <label for="customerName">Seu nome</label>
             <input type="text" id="customerName" placeholder="Ex: Vander">
 
-            <label for="paymentMethod">Pagamento</label>
+            <label for="paymentMethod">Forma de pagamento</label>
             <select id="paymentMethod">
               <option value="Pix">Pix</option>
               <option value="Cartão de Crédito">Cartão de Crédito</option>
@@ -127,22 +161,45 @@
             <input type="text" id="deliveryCity" placeholder="Ex: Limoeiro do Ajuru">
           </div>
 
-          <button type="button" class="btn-wa" onclick="checkoutWhatsApp()">FINALIZAR NO WHATSAPP</button>
-          <button type="button" class="btn-ghost" onclick="showPage('home')">CONTINUAR NA ARARA</button>
+          <button type="button" class="btn btn-green" onclick="checkoutWhatsApp()">FINALIZAR PEDIDO NO WHATSAPP</button>
+          <button type="button" class="btn btn-light" onclick="showPage('home')">CONTINUAR COMPRANDO</button>
         </aside>
       </div>
     </section>
 
     <!-- PÁGINA SOBRE -->
     <section id="about" class="page">
-      <div class="about-panel">
-        <h2>VIBE COMPANY</h2>
-        <p>Estilo minimalista, arara interativa e atendimento direto pelo WhatsApp.</p>
-        <button type="button" class="btn-wa" onclick="openDirectWhatsApp()">FALAR NO WHATSAPP</button>
+      <div class="hero">
+        <span class="hero-tag">SOBRE A MARCA</span>
+        <h1>VIBE COMPANY</h1>
+        <p>Estilo urbano, peças selecionadas e atendimento rápido direto pelo WhatsApp.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-card">
+          <h3>Qualidade & Caimento</h3>
+          <p>Peças pensadas para o dia a dia com conforto, caimento limpo e durabilidade.</p>
+        </div>
+        <div class="about-card">
+          <h3>Atendimento Direto</h3>
+          <p>Tire dúvidas sobre tamanhos, cores e entregas falando direto com nossa equipe.</p>
+          <button type="button" class="btn btn-green btn-sm" onclick="openDirectWhatsApp()">Chamar no WhatsApp</button>
+        </div>
+        <div class="about-card">
+          <h3>Trocas Simples</h3>
+          <p>Precisou trocar o tamanho? Fale com a gente pelo WhatsApp com agilidade.</p>
+        </div>
       </div>
     </section>
 
   </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <strong>VIBE COMPANY</strong>
+      <span>Vista sua Vibe • Todos os direitos reservados</span>
+    </div>
+  </footer>
 
   <div id="toast" class="toast"></div>
   <script src="script.js"></script>

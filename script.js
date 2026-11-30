@@ -2,11 +2,11 @@
 const WHATSAPP_NUMBER = '5591999999999';
 
 const CATEGORIES = [
-  { id: 'cat-promocao', title: 'PROMOÇÃO', filter: p => p.promo === true },
-  { id: 'cat-regata', title: 'REGATA', filter: p => !p.promo && p.category === 'regata' },
-  { id: 'cat-basica', title: 'CAMISA BÁSICA', filter: p => !p.promo && p.category === 'basica' },
-  { id: 'cat-moletom', title: 'MOLETOM', filter: p => !p.promo && p.category === 'moletom' },
-  { id: 'cat-streetwear', title: 'STREETWEAR', filter: p => !p.promo && p.category === 'streetwear' }
+  { id: 'cat-promocao', title: 'Promoção', subtitle: '4 peças em oferta especial', filter: p => p.promo === true },
+  { id: 'cat-regata', title: 'Regata', subtitle: '4 regatas leves para o dia a dia', filter: p => !p.promo && p.category === 'regata' },
+  { id: 'cat-basica', title: 'Camisa Básica', subtitle: '4 camisas básicas V Company • Frente e Verso', filter: p => !p.promo && p.category === 'basica' },
+  { id: 'cat-moletom', title: 'Moletom', subtitle: '4 moletons encorpados', filter: p => !p.promo && p.category === 'moletom' },
+  { id: 'cat-streetwear', title: 'Streetwear', subtitle: '4 peças urbanas em destaque', filter: p => !p.promo && p.category === 'streetwear' }
 ];
 
 const PALETTE = {
@@ -22,122 +22,143 @@ const PALETTE = {
 // 4 peças em cada uma das 5 categorias
 const PRODUCTS = [
   // 1. PROMOÇÃO
-  { id: 'promo-1', name: 'CAMISA BASIC PRETA OFF', category: 'basica', imageFront: 'img/basic-preta.png', imageBack: 'img/basic-preta-verso.png', shape: 'tee', color: 'black', price: 83.93, promo: true },
-  { id: 'promo-2', name: 'CAMISA BASIC BRANCA OFF', category: 'basica', imageFront: 'img/basic-branca.png', imageBack: 'img/basic-branca-verso.png', shape: 'tee', color: 'white', price: 89.90, promo: true },
-  { id: 'promo-3', name: 'CORE HOODIE GREY OFF', category: 'moletom', imageFront: null, imageBack: null, shape: 'hoodie', color: 'grey', price: 159.90, promo: true },
-  { id: 'promo-4', name: 'BOXY TEE OLIVE OFF', category: 'streetwear', imageFront: null, imageBack: null, shape: 'boxy', color: 'green', price: 111.90, promo: true },
+  { id: 'promo-1', name: 'Basic Preta (30% OFF)', category: 'basica', imageFront: 'img/basic-preta.png', imageBack: 'img/basic-preta-verso.png', shape: 'tee', color: 'black', price: 83.93, oldPrice: 119.90, promo: true, tag: '-30%', desc: 'Camisa Basic Preta V Company com desconto promocional.' },
+  { id: 'promo-2', name: 'Basic Branca (25% OFF)', category: 'basica', imageFront: 'img/basic-branca.png', imageBack: 'img/basic-branca-verso.png', shape: 'tee', color: 'white', price: 89.90, oldPrice: 119.90, promo: true, tag: '-25%', desc: 'Camisa Basic Branca V Company com desconto especial.' },
+  { id: 'promo-3', name: 'Core Hoodie Grey (20% OFF)', category: 'moletom', imageFront: null, imageBack: null, shape: 'hoodie', color: 'grey', price: 159.90, oldPrice: 199.90, promo: true, tag: '-20%', desc: 'Moletom cinza macio com capuz e bolso canguru.' },
+  { id: 'promo-4', name: 'Boxy Tee Olive (20% OFF)', category: 'streetwear', imageFront: null, imageBack: null, shape: 'boxy', color: 'green', price: 111.90, oldPrice: 139.90, promo: true, tag: '-20%', desc: 'Camiseta boxy streetwear verde oliva em oferta.' },
 
   // 2. REGATA
-  { id: 'reg-1', name: 'TANK TOP ONYX', category: 'regata', imageFront: null, imageBack: null, shape: 'tank', color: 'black', price: 89.90, promo: false },
-  { id: 'reg-2', name: 'TANK TOP CLOUD', category: 'regata', imageFront: null, imageBack: null, shape: 'tank', color: 'white', price: 89.90, promo: false },
-  { id: 'reg-3', name: 'TANK TOP ASH', category: 'regata', imageFront: null, imageBack: null, shape: 'tank', color: 'grey', price: 89.90, promo: false },
-  { id: 'reg-4', name: 'TANK TOP NAVY', category: 'regata', imageFront: null, imageBack: null, shape: 'tank', color: 'navy', price: 89.90, promo: false },
+  { id: 'reg-1', name: 'Tank Top Onyx', category: 'regata', imageFront: null, imageBack: null, shape: 'tank', color: 'black', price: 89.90, oldPrice: null, promo: false, tag: 'REGATA', desc: 'Regata preta com caimento limpo e acabamento reforçado.' },
+  { id: 'reg-2', name: 'Tank Top Cloud', category: 'regata', imageFront: null, imageBack: null, shape: 'tank', color: 'white', price: 89.90, oldPrice: null, promo: false, tag: 'REGATA', desc: 'Regata branca confortável para calor e treinos.' },
+  { id: 'reg-3', name: 'Tank Top Ash', category: 'regata', imageFront: null, imageBack: null, shape: 'tank', color: 'grey', price: 89.90, oldPrice: null, promo: false, tag: 'REGATA', desc: 'Regata cinza mescla com toque suave.' },
+  { id: 'reg-4', name: 'Tank Top Navy', category: 'regata', imageFront: null, imageBack: null, shape: 'tank', color: 'navy', price: 89.90, oldPrice: null, promo: false, tag: 'REGATA', desc: 'Regata azul marinho com modelagem versátil.' },
 
   // 3. CAMISA BÁSICA (suas imagens reais em img/)
-  { id: 'bas-1', name: 'CAMISA BASIC PRETA', category: 'basica', imageFront: 'img/basic-preta.png', imageBack: 'img/basic-preta-verso.png', shape: 'tee', color: 'black', price: 119.90, promo: false },
-  { id: 'bas-2', name: 'CAMISA BASIC BRANCA', category: 'basica', imageFront: 'img/basic-branca.png', imageBack: 'img/basic-branca-verso.png', shape: 'tee', color: 'white', price: 119.90, promo: false },
-  { id: 'bas-3', name: 'CAMISA BASIC CINZA', category: 'basica', imageFront: 'img/basic-cinza.png', imageBack: 'img/basic-cinza-verso.png', shape: 'tee', color: 'grey', price: 119.90, promo: false },
-  { id: 'bas-4', name: 'CAMISA BASIC VERMELHA', category: 'basica', imageFront: 'img/basic-vermelha.png', imageBack: 'img/basic-vermelha-verso.png', shape: 'tee', color: 'rose', price: 119.90, promo: false },
+  { id: 'bas-1', name: 'Camisa Basic Preta', category: 'basica', imageFront: 'img/basic-preta.png', imageBack: 'img/basic-preta-verso.png', shape: 'tee', color: 'black', price: 119.90, oldPrice: null, promo: false, tag: 'BÁSICA', desc: 'Camisa Basic V Company Preta — clique em FRONT / BACK para alternar frente e verso.' },
+  { id: 'bas-2', name: 'Camisa Basic Branca', category: 'basica', imageFront: 'img/basic-branca.png', imageBack: 'img/basic-branca-verso.png', shape: 'tee', color: 'white', price: 119.90, oldPrice: null, promo: false, tag: 'BÁSICA', desc: 'Camisa Basic V Company Branca — clique em FRONT / BACK para alternar frente e verso.' },
+  { id: 'bas-3', name: 'Camisa Basic Cinza', category: 'basica', imageFront: 'img/basic-cinza.png', imageBack: 'img/basic-cinza-verso.png', shape: 'tee', color: 'grey', price: 119.90, oldPrice: null, promo: false, tag: 'BÁSICA', desc: 'Camisa Basic V Company Cinza — clique em FRONT / BACK para alternar frente e verso.' },
+  { id: 'bas-4', name: 'Camisa Basic Vermelha', category: 'basica', imageFront: 'img/basic-vermelha.png', imageBack: 'img/basic-vermelha-verso.png', shape: 'tee', color: 'rose', price: 119.90, oldPrice: null, promo: false, tag: 'BÁSICA', desc: 'Camisa Basic V Company Vermelha — clique em FRONT / BACK para alternar frente e verso.' },
 
   // 4. MOLETOM
-  { id: 'mol-1', name: 'CREWNECK SAND', category: 'moletom', imageFront: null, imageBack: null, shape: 'hoodie', color: 'sand', price: 199.90, promo: false },
-  { id: 'mol-2', name: 'CREWNECK ROSE', category: 'moletom', imageFront: null, imageBack: null, shape: 'hoodie', color: 'rose', price: 199.90, promo: false },
-  { id: 'mol-3', name: 'CREWNECK BLACK', category: 'moletom', imageFront: null, imageBack: null, shape: 'hoodie', color: 'black', price: 199.90, promo: false },
-  { id: 'mol-4', name: 'CREWNECK NAVY', category: 'moletom', imageFront: null, imageBack: null, shape: 'hoodie', color: 'navy', price: 199.90, promo: false },
+  { id: 'mol-1', name: 'Crewneck Sand', category: 'moletom', imageFront: null, imageBack: null, shape: 'hoodie', color: 'sand', price: 199.90, oldPrice: null, promo: false, tag: 'MOLETOM', desc: 'Moletom areia estruturado com ótimo caimento.' },
+  { id: 'mol-2', name: 'Crewneck Rose', category: 'moletom', imageFront: null, imageBack: null, shape: 'hoodie', color: 'rose', price: 199.90, oldPrice: null, promo: false, tag: 'MOLETOM', desc: 'Moletom tom suave com interior felpado macio.' },
+  { id: 'mol-3', name: 'Crewneck Black', category: 'moletom', imageFront: null, imageBack: null, shape: 'hoodie', color: 'black', price: 199.90, oldPrice: null, promo: false, tag: 'MOLETOM', desc: 'Moletom preto minimalista e resistente.' },
+  { id: 'mol-4', name: 'Crewneck Navy', category: 'moletom', imageFront: null, imageBack: null, shape: 'hoodie', color: 'navy', price: 199.90, oldPrice: null, promo: false, tag: 'MOLETOM', desc: 'Moletom azul marinho com punhos firmes.' },
 
   // 5. STREETWEAR
-  { id: 'str-1', name: 'STREET BOXY BLACK', category: 'streetwear', imageFront: null, imageBack: null, shape: 'boxy', color: 'black', price: 139.90, promo: false },
-  { id: 'str-2', name: 'STREET BOXY SAND', category: 'streetwear', imageFront: null, imageBack: null, shape: 'boxy', color: 'sand', price: 139.90, promo: false },
-  { id: 'str-3', name: 'STREET HOODIE GREEN', category: 'streetwear', imageFront: null, imageBack: null, shape: 'hoodie', color: 'green', price: 219.90, promo: false },
-  { id: 'str-4', name: 'STREET BOXY NAVY', category: 'streetwear', imageFront: null, imageBack: null, shape: 'boxy', color: 'navy', price: 139.90, promo: false }
+  { id: 'str-1', name: 'Street Boxy Black', category: 'streetwear', imageFront: null, imageBack: null, shape: 'boxy', color: 'black', price: 139.90, oldPrice: null, promo: false, tag: 'STREETWEAR', desc: 'Modelagem boxy ampla e contemporânea em preto.' },
+  { id: 'str-2', name: 'Street Boxy Sand', category: 'streetwear', imageFront: null, imageBack: null, shape: 'boxy', color: 'sand', price: 139.90, oldPrice: null, promo: false, tag: 'STREETWEAR', desc: 'Peça streetwear em areia com visual urbano.' },
+  { id: 'str-3', name: 'Street Hoodie Green', category: 'streetwear', imageFront: null, imageBack: null, shape: 'hoodie', color: 'green', price: 219.90, oldPrice: null, promo: false, tag: 'STREETWEAR', desc: 'Moletom streetwear verde com presença marcante.' },
+  { id: 'str-4', name: 'Street Boxy Navy', category: 'streetwear', imageFront: null, imageBack: null, shape: 'boxy', color: 'navy', price: 139.90, oldPrice: null, promo: false, tag: 'STREETWEAR', desc: 'Camiseta boxy marinho com estampa discreta Vibe.' }
 ];
+
+function renderRealisticHangerSVG() {
+  return `
+    <div class="realistic-hanger">
+      <svg viewBox="0 0 120 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M60 17 C60 12.5 54.5 12 54.5 7.5 C54.5 4.2 57 2 60 2 C63.2 2 65.5 4.5 65.5 7.5 C65.5 9.6 64 11 62.2 12"
+              stroke="#3f3f46" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M60 17 C54 21 26 28 13 33.5 C10.2 34.7 10.8 38 14.2 38 L105.8 38 C109.2 38 109.8 34.7 107 33.5 C94 28 66 21 60 17 Z"
+              fill="#d4d4d8" stroke="#52525b" stroke-width="1.6" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  `;
+}
 
 function renderGarmentSVG(product, side = 'front') {
   const pal = PALETTE[product.color] || PALETTE.black;
-  const tagText = side === 'back' ? 'BACK' : 'VIBE';
+  const label = side === 'back' ? 'BACK' : 'VIBE';
 
   if (product.shape === 'tank') {
     return `
-      <svg viewBox="0 0 120 150" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M36 12 H47 C47 22 73 22 73 12 H84 L80 44 C78 60 84 110 88 140 H32 C36 110 42 60 40 44 Z"
-              fill="${pal.fill}" stroke="${pal.stroke}" stroke-width="2" stroke-linejoin="round"/>
-        <text x="60" y="80" text-anchor="middle" fill="${pal.accent}" font-size="9" font-weight="800" letter-spacing="1.2">${tagText}</text>
+      <svg class="garment-svg" viewBox="0 0 140 165" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M42 14 H54 C54 25 86 25 86 14 H98 L93 48 C91 64 97 118 101 152 H39 C43 118 49 64 47 48 Z"
+              fill="${pal.fill}" stroke="${pal.stroke}" stroke-width="2.2" stroke-linejoin="round"/>
+        <text x="70" y="88" text-anchor="middle" fill="${pal.accent}" font-size="11" font-weight="800" letter-spacing="1.2">${label}</text>
       </svg>
     `;
   }
 
   if (product.shape === 'hoodie') {
     return `
-      <svg viewBox="0 0 120 150" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M41 14 C47 24 73 24 79 14 L108 34 L114 102 L94 106 L90 60 L90 140 H30 L30 60 L26 106 L6 102 L12 34 Z"
-              fill="${pal.fill}" stroke="${pal.stroke}" stroke-width="2" stroke-linejoin="round"/>
-        <text x="60" y="70" text-anchor="middle" fill="${pal.accent}" font-size="9" font-weight="800" letter-spacing="1.2">${tagText}</text>
+      <svg class="garment-svg" viewBox="0 0 140 165" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M48 16 C54 27 86 27 92 16 L124 38 L131 112 L109 116 L104 66 L104 152 H36 L36 66 L31 116 L9 112 L16 38 Z"
+              fill="${pal.fill}" stroke="${pal.stroke}" stroke-width="2.2" stroke-linejoin="round"/>
+        <text x="70" y="76" text-anchor="middle" fill="${pal.accent}" font-size="11" font-weight="800" letter-spacing="1.4">${label}</text>
       </svg>
     `;
   }
 
   if (product.shape === 'boxy') {
     return `
-      <svg viewBox="0 0 120 150" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M41 16 C48 25 72 25 79 16 L110 34 L102 64 L86 58 L86 132 H34 L34 58 L18 64 L10 34 Z"
-              fill="${pal.fill}" stroke="${pal.stroke}" stroke-width="2" stroke-linejoin="round"/>
-        <text x="60" y="74" text-anchor="middle" fill="${pal.accent}" font-size="9" font-weight="800" letter-spacing="1.2">${tagText}</text>
+      <svg class="garment-svg" viewBox="0 0 140 165" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M48 18 C55 28 85 28 92 18 L128 38 L119 72 L100 64 L100 144 H40 L40 64 L21 72 L12 38 Z"
+              fill="${pal.fill}" stroke="${pal.stroke}" stroke-width="2.2" stroke-linejoin="round"/>
+        <text x="70" y="82" text-anchor="middle" fill="${pal.accent}" font-size="11" font-weight="800" letter-spacing="1.5">${label}</text>
       </svg>
     `;
   }
 
   return `
-    <svg viewBox="0 0 120 150" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M43 16 C49 24 71 24 77 16 L106 32 L97 60 L83 52 L83 136 H37 L37 52 L23 60 L14 32 Z"
-            fill="${pal.fill}" stroke="${pal.stroke}" stroke-width="2" stroke-linejoin="round"/>
-      <text x="60" y="74" text-anchor="middle" fill="${pal.accent}" font-size="9" font-weight="800" letter-spacing="1.2">${tagText}</text>
+    <svg class="garment-svg" viewBox="0 0 140 165" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M50 18 C56 27 84 27 90 18 L122 36 L112 66 L96 58 L96 148 H44 L44 58 L28 66 L18 36 Z"
+            fill="${pal.fill}" stroke="${pal.stroke}" stroke-width="2.2" stroke-linejoin="round"/>
+      <text x="70" y="82" text-anchor="middle" fill="${pal.accent}" font-size="11" font-weight="800" letter-spacing="1.5">${label}</text>
     </svg>
   `;
 }
 
-function renderArtwork(product, side = 'front') {
-  const src = side === 'back' ? (product.imageBack || product.imageFront) : (product.imageFront || product.imageBack);
-  if (src) {
-    return `<img src="${src}" alt="${product.name}" onerror="this.onerror=null; this.outerHTML=renderGarmentSVG(PRODUCTS.find(x=>x.id==='${product.id}')||{}, '${side}');">`;
+function renderGarmentVisual(product, side = 'front') {
+  const chosenSrc = side === 'back'
+    ? (product.imageBack || product.imageFront)
+    : (product.imageFront || product.imageBack);
+
+  if (chosenSrc) {
+    return `<img src="${chosenSrc}" alt="${product.name}" onerror="this.onerror=null; this.outerHTML=renderGarmentSVG(PRODUCTS.find(p=>p.id==='${product.id}')||{}, '${side}');">`;
   }
   return renderGarmentSVG(product, side);
 }
 
 let cart = JSON.parse(localStorage.getItem('vibe_cart')) || [];
-let spotlightProduct = PRODUCTS.find(p => p.id === 'bas-1') || PRODUCTS[0];
-let spotlightSide = 'front';
-let spotlightSize = 'G';
+let selectedSizes = {};
+let currentDetailProduct = PRODUCTS[0];
+let currentDetailSize = 'G';
+let currentDetailSide = 'front';
 
-function formatBRL(v) {
-  return 'R$ ' + v.toFixed(2).replace('.', ',');
+function formatBRL(value) {
+  return 'R$ ' + value.toFixed(2).replace('.', ',');
 }
 
 function saveCart() {
   localStorage.setItem('vibe_cart', JSON.stringify(cart));
 }
 
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  toast.textContent = message;
+  toast.classList.add('show');
   clearTimeout(window.toastTimer);
-  window.toastTimer = setTimeout(() => t.classList.remove('show'), 2300);
+  window.toastTimer = setTimeout(() => {
+    toast.classList.remove('show');
+  }, 2500);
 }
 
 function showPage(pageId) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById(pageId).classList.add('active');
-  document.querySelectorAll('.main-nav-btn').forEach(b => {
-    b.classList.toggle('active', b.dataset.page === pageId);
+
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.classList.toggle('active', link.dataset.page === pageId);
   });
+
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function scrollToRack(sectionId, chipEl = null) {
+function scrollToCategory(sectionId, btn = null) {
   showPage('home');
-  if (chipEl) {
-    document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
-    chipEl.classList.add('active');
+  if (btn) {
+    document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
   }
   setTimeout(() => {
     const el = document.getElementById(sectionId);
@@ -145,151 +166,235 @@ function scrollToRack(sectionId, chipEl = null) {
   }, 40);
 }
 
-function renderRackBlock(title, items) {
-  const fourItems = items.slice(0, 4);
+function createHangerItem(product, index) {
+  if (!selectedSizes[product.id]) selectedSizes[product.id] = 'G';
+  const activeSize = selectedSizes[product.id];
+
   return `
-    <div class="rack-header">
-      <span class="rack-title">${title}</span>
-      <span class="rack-count">${fourItems.length} peças</span>
-    </div>
-    <div class="rack-rod-wrap">
-      <span class="rack-rod-cap"></span>
-      <div class="rack-rod"></div>
-      <span class="rack-rod-cap"></span>
-    </div>
-    <div class="rack-strip">
-      ${fourItems.map(p => `
-        <div class="rack-piece" onclick="openSpotlight('${p.id}')">
-          <div class="piece-hook"></div>
-          <div class="piece-art">${renderArtwork(p, 'front')}</div>
-          <div class="piece-mini-label">${p.name}</div>
+    <div class="hanger-item ${index === 0 ? 'active' : ''}" onclick="openProductDetail('${product.id}')">
+      ${renderRealisticHangerSVG()}
+
+      <div class="garment-visual">
+        ${product.promo ? `<span class="promo-tag-floating">${product.tag}</span>` : ''}
+        ${renderGarmentVisual(product, 'front')}
+      </div>
+
+      <div class="garment-meta">
+        <div class="garment-name">${product.name}</div>
+        <div class="garment-price-wrap">
+          ${product.oldPrice ? `<span class="garment-old">${formatBRL(product.oldPrice)}</span>` : ''}
+          <span class="garment-price">${formatBRL(product.price)}</span>
         </div>
-      `).join('')}
+      </div>
+
+      <div class="garment-actions" onclick="event.stopPropagation()">
+        <div class="mini-sizes">
+          ${['P', 'M', 'G', 'GG'].map(size => `
+            <button type="button"
+              class="${activeSize === size ? 'active' : ''}"
+              onclick="selectCardSize('${product.id}', '${size}', this)">
+              ${size}
+            </button>
+          `).join('')}
+        </div>
+        <button type="button" class="btn btn-sm btn-black" onclick="addToCart('${product.id}')">
+          Adicionar
+        </button>
+      </div>
     </div>
   `;
 }
 
-function renderRacks() {
-  document.getElementById('racksContainer').innerHTML = CATEGORIES.map(cat => `
-    <section id="${cat.id}" class="rack-section">
-      ${renderRackBlock(cat.title, PRODUCTS.filter(cat.filter))}
-    </section>
-  `).join('');
+function slideRack(trackId, direction) {
+  const track = document.getElementById(trackId);
+  if (!track) return;
+  track.scrollBy({ left: direction * 230, behavior: 'smooth' });
+}
 
+function renderAllRacks() {
+  const container = document.getElementById('categoriesContainer');
+
+  container.innerHTML = CATEGORIES.map(cat => {
+    const items = PRODUCTS.filter(cat.filter).slice(0, 4);
+    const trackId = `track-${cat.id}`;
+
+    return `
+      <section id="${cat.id}" class="category-section">
+        <div class="section-header">
+          <div>
+            <h2>${cat.title}</h2>
+            <p>${cat.subtitle}</p>
+          </div>
+          <div class="rack-controls">
+            <button type="button" class="rack-arrow" aria-label="Anterior" onclick="slideRack('${trackId}', -1)">‹</button>
+            <button type="button" class="rack-arrow" aria-label="Próximo" onclick="slideRack('${trackId}', 1)">›</button>
+          </div>
+        </div>
+
+        <div class="rack-stage">
+          <div class="rack-bar"></div>
+          <div id="${trackId}" class="rack-track">
+            ${items.map((prod, idx) => createHangerItem(prod, idx)).join('')}
+          </div>
+        </div>
+      </section>
+    `;
+  }).join('');
+
+  const promoItems = PRODUCTS.filter(p => p.promo).slice(0, 4);
   document.getElementById('promoRackContainer').innerHTML = `
-    <section class="rack-section">
-      ${renderRackBlock('PROMOÇÃO', PRODUCTS.filter(p => p.promo))}
+    <section class="category-section">
+      <div class="section-header">
+        <div>
+          <h2>Ofertas da Semana</h2>
+          <p>Clique em qualquer peça para ver Frente e Verso</p>
+        </div>
+      </div>
+      <div class="rack-stage">
+        <div class="rack-bar"></div>
+        <div id="track-promo-page" class="rack-track">
+          ${promoItems.map((prod, idx) => createHangerItem(prod, idx)).join('')}
+        </div>
+      </div>
     </section>
   `;
 }
 
-function openSpotlight(productId) {
-  const prod = PRODUCTS.find(p => p.id === productId);
-  if (!prod) return;
-
-  spotlightProduct = prod;
-  spotlightSide = 'front';
-  spotlightSize = 'G';
-
-  document.getElementById('spotlightTitle').textContent = prod.name;
-  document.getElementById('spotlightPrice').textContent = formatBRL(prod.price);
-
-  // Variantes ao lado direito como no vídeo
-  const group = PRODUCTS.filter(p => p.category === prod.category && p.promo === prod.promo).slice(0, 3);
-  document.getElementById('spotlightVariants').innerHTML = group.map(item => `
-    <button type="button"
-            class="variant-mini ${item.id === prod.id ? 'active' : ''}"
-            title="${item.name}"
-            onclick="openSpotlight('${item.id}')">
-      ${renderArtwork(item, 'front')}
-    </button>
-  `).join('');
-
-  document.querySelectorAll('#spotlightSizes button').forEach(btn => {
-    btn.classList.toggle('active', btn.textContent === spotlightSize);
-  });
-
-  syncSpotlightSideUI();
-
-  document.getElementById('spotlightAddBtn').onclick = () => {
-    addToCart(spotlightProduct.id, spotlightSize);
-  };
-
-  document.getElementById('spotlightWaBtn').onclick = () => {
-    const msg = `Olá Vibe Company! Quero a *${spotlightProduct.name}* (Tamanho *${spotlightSize}*, lado *${spotlightSide.toUpperCase()}*) — ${formatBRL(spotlightProduct.price)}.`;
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
-  };
-
-  showPage('spotlight');
-}
-
-function setSpotlightSide(side) {
-  spotlightSide = side;
-  syncSpotlightSideUI();
-}
-
-function syncSpotlightSideUI() {
-  const sw = document.getElementById('sideSwitch');
-  sw.classList.toggle('is-back', spotlightSide === 'back');
-
-  document.querySelectorAll('.side-option').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.side === spotlightSide);
-  });
-
-  document.getElementById('spotlightGarment').innerHTML = renderArtwork(spotlightProduct, spotlightSide);
-}
-
-function setSpotlightSize(size, btn) {
-  spotlightSize = size;
-  document.querySelectorAll('#spotlightSizes button').forEach(b => b.classList.remove('active'));
+function selectCardSize(productId, size, btn) {
+  selectedSizes[productId] = size;
+  const parent = btn.parentElement;
+  parent.querySelectorAll('button').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
 }
 
-function addToCart(productId, size = 'G') {
-  const prod = PRODUCTS.find(p => p.id === productId);
-  if (!prod) return;
+function syncDetailUI() {
+  document.getElementById('detailVisual').innerHTML = renderGarmentVisual(currentDetailProduct, currentDetailSide);
 
-  const found = cart.find(i => i.id === prod.id && i.size === size);
-  if (found) found.qty += 1;
-  else {
+  const sw = document.getElementById('detailSideSwitch');
+  sw.classList.toggle('is-back', currentDetailSide === 'back');
+
+  document.querySelectorAll('#detailSideSwitch .side-option').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.side === currentDetailSide);
+  });
+}
+
+function openProductDetail(productId) {
+  const product = PRODUCTS.find(p => p.id === productId);
+  if (!product) return;
+
+  currentDetailProduct = product;
+  currentDetailSize = selectedSizes[productId] || 'G';
+  currentDetailSide = 'front';
+
+  document.getElementById('detailBadge').textContent = product.tag;
+  document.getElementById('detailName').textContent = product.name;
+  document.getElementById('detailDesc').textContent = product.desc;
+  document.getElementById('detailPrice').textContent = formatBRL(product.price);
+
+  const oldEl = document.getElementById('detailOldPrice');
+  if (product.oldPrice) {
+    oldEl.style.display = 'inline';
+    oldEl.textContent = formatBRL(product.oldPrice);
+  } else {
+    oldEl.style.display = 'none';
+  }
+
+  // Miniaturas da mesma categoria para alternar rápido como no vídeo
+  const siblings = PRODUCTS.filter(p => p.category === product.category && p.promo === product.promo).slice(0, 4);
+  document.getElementById('detailVariants').innerHTML = siblings.map(item => `
+    <button type="button"
+            class="variant-chip ${item.id === product.id ? 'active' : ''}"
+            title="${item.name}"
+            onclick="openProductDetail('${item.id}')">
+      ${renderGarmentVisual(item, 'front')}
+    </button>
+  `).join('');
+
+  document.querySelectorAll('#detailSizes button').forEach(btn => {
+    btn.classList.toggle('active', btn.textContent === currentDetailSize);
+  });
+
+  syncDetailUI();
+
+  document.getElementById('detailAddBtn').onclick = () => {
+    addToCart(product.id, currentDetailSize);
+  };
+
+  document.getElementById('detailWhatsBtn').onclick = () => {
+    const msg = `Olá Vibe Company! Tenho interesse na *${product.name}* (Tamanho: *${currentDetailSize}*, lado: *${currentDetailSide.toUpperCase()}*) no valor de *${formatBRL(product.price)}*.`;
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+  };
+
+  showPage('produto');
+}
+
+function setDetailSide(side) {
+  currentDetailSide = side;
+  syncDetailUI();
+}
+
+function selectDetailSize(btn, size) {
+  currentDetailSize = size;
+  document.querySelectorAll('#detailSizes button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function addToCart(productId, forcedSize = null) {
+  const product = PRODUCTS.find(p => p.id === productId);
+  if (!product) return;
+
+  const size = forcedSize || selectedSizes[productId] || 'G';
+  const existing = cart.find(item => item.id === productId && item.size === size);
+
+  if (existing) {
+    existing.qty += 1;
+  } else {
     cart.push({
-      id: prod.id,
-      name: prod.name,
-      imageFront: prod.imageFront,
-      imageBack: prod.imageBack,
-      shape: prod.shape,
-      color: prod.color,
-      price: prod.price,
-      size,
+      id: product.id,
+      name: product.name,
+      imageFront: product.imageFront,
+      imageBack: product.imageBack,
+      shape: product.shape,
+      color: product.color,
+      price: product.price,
+      size: size,
       qty: 1
     });
   }
 
   saveCart();
   updateCartUI();
-  showToast(`${prod.name} (${size}) adicionado`);
+  showToast(`${product.name} (${size}) adicionado ao carrinho!`);
 }
 
-function changeQty(idx, delta) {
-  cart[idx].qty += delta;
-  if (cart[idx].qty <= 0) cart.splice(idx, 1);
+function changeQty(index, delta) {
+  cart[index].qty += delta;
+  if (cart[index].qty <= 0) {
+    cart.splice(index, 1);
+  }
   saveCart();
   updateCartUI();
 }
 
-function removeItem(idx) {
-  cart.splice(idx, 1);
+function removeItem(index) {
+  cart.splice(index, 1);
   saveCart();
   updateCartUI();
 }
 
 function updateCartUI() {
-  const count = cart.reduce((acc, i) => acc + i.qty, 0);
-  document.getElementById('cartCount').textContent = count;
+  const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+  document.getElementById('cartCount').textContent = totalItems;
 
-  const listEl = document.getElementById('cartItems');
-  if (!cart.length) {
-    listEl.innerHTML = `<div class="empty-msg">Seu carrinho está vazio. Clique em uma peça na arara para escolher.</div>`;
+  const cartItemsEl = document.getElementById('cartItems');
+
+  if (cart.length === 0) {
+    cartItemsEl.innerHTML = `
+      <div class="empty-cart">
+        <p><strong>Seu carrinho está vazio.</strong></p>
+        <p style="margin-top:6px;">Escolha suas peças nas araras para começar.</p>
+      </div>
+    `;
     document.getElementById('subtotal').textContent = 'R$ 0,00';
     document.getElementById('shippingText').textContent = 'A calcular';
     document.getElementById('total').textContent = 'R$ 0,00';
@@ -297,37 +402,40 @@ function updateCartUI() {
   }
 
   let subtotal = 0;
-  listEl.innerHTML = cart.map((item, i) => {
-    const line = item.price * item.qty;
-    subtotal += line;
+
+  cartItemsEl.innerHTML = cart.map((item, i) => {
+    const itemTotal = item.price * item.qty;
+    subtotal += itemTotal;
+
     return `
-      <div class="cart-row-item">
-        <div class="cart-mini-thumb">${renderArtwork(item, 'front')}</div>
-        <div class="cart-item-body">
+      <div class="cart-item">
+        <div class="cart-thumb">${renderGarmentVisual(item, 'front')}</div>
+        <div class="cart-item-info">
           <strong>${item.name}</strong>
-          <span>Tam: ${item.size} • ${formatBRL(item.price)}</span>
-          <div class="qty-box">
+          <div class="cart-item-meta">Tamanho: <b>${item.size}</b> • Unitário: ${formatBRL(item.price)}</div>
+          <div class="qty-controls">
             <button type="button" onclick="changeQty(${i}, -1)">-</button>
             <span>${item.qty}</span>
             <button type="button" onclick="changeQty(${i}, 1)">+</button>
           </div>
         </div>
         <div style="text-align:right;">
-          <strong style="display:block;font-size:13px;">${formatBRL(line)}</strong>
-          <button type="button" class="remove-x" onclick="removeItem(${i})">✕</button>
+          <strong style="display:block; margin-bottom:4px;">${formatBRL(itemTotal)}</strong>
+          <button class="remove-btn" onclick="removeItem(${i})" title="Remover item">✕</button>
         </div>
       </div>
     `;
   }).join('');
 
+  const shippingLabel = subtotal >= 199.90 ? 'Grátis' : 'A combinar';
   document.getElementById('subtotal').textContent = formatBRL(subtotal);
-  document.getElementById('shippingText').textContent = subtotal >= 199.90 ? 'Grátis' : 'A combinar';
+  document.getElementById('shippingText').textContent = shippingLabel;
   document.getElementById('total').textContent = formatBRL(subtotal);
 }
 
 function checkoutWhatsApp() {
-  if (!cart.length) {
-    showToast('Adicione uma peça ao carrinho primeiro.');
+  if (cart.length === 0) {
+    showToast('Adicione pelo menos uma peça ao carrinho primeiro.');
     return;
   }
 
@@ -336,22 +444,30 @@ function checkoutWhatsApp() {
   const city = document.getElementById('deliveryCity').value.trim();
 
   let subtotal = 0;
-  const lines = cart.map(i => {
-    const t = i.price * i.qty;
-    subtotal += t;
-    return `• ${i.qty}x ${i.name} (${i.size}) — ${formatBRL(t)}`;
+  const itemsText = cart.map(item => {
+    const lineTotal = item.price * item.qty;
+    subtotal += lineTotal;
+    return `• ${item.qty}x ${item.name} (Tam: ${item.size}) — ${formatBRL(lineTotal)}`;
   }).join('\n');
 
-  let msg = `Olá *VIBE COMPANY*! Pedido:\n\n${lines}\n\nTotal: *${formatBRL(subtotal)}*\nPagamento: ${payment}`;
-  if (name) msg += `\nNome: ${name}`;
-  if (city) msg += `\nLocal: ${city}`;
+  const shippingText = subtotal >= 199.90 ? 'Grátis' : 'A combinar';
+
+  let msg = `Olá *VIBE COMPANY*! Gostaria de finalizar meu pedido:\n\n`;
+  msg += `*Itens do Pedido:*\n${itemsText}\n\n`;
+  msg += `*Subtotal:* ${formatBRL(subtotal)}\n`;
+  msg += `*Frete:* ${shippingText}\n`;
+  msg += `*Total:* ${formatBRL(subtotal)}\n\n`;
+  msg += `*Pagamento:* ${payment}\n`;
+  if (name) msg += `*Cliente:* ${name}\n`;
+  if (city) msg += `*Local de entrega:* ${city}\n`;
 
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
 }
 
 function openDirectWhatsApp() {
-  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Olá Vibe Company!')}`, '_blank');
+  const msg = 'Olá Vibe Company! Vim pelo site e gostaria de tirar uma dúvida.';
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
 }
 
-renderRacks();
+renderAllRacks();
 updateCartUI();
