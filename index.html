@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VIBE COMPANY | Vista sua Vibe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Barra de aviso superior -->
+  <div class="topbar">
+    FRETE GRÁTIS ACIMA DE R$ 199,90 • ENVIAMOS PARA TODO O BRASIL
+  </div>
+
+  <!-- Cabeçalho -->
+  <header class="header">
+    <div class="container header-inner">
+      <button class="logo" onclick="showPage('home')">VIBE COMPANY</button>
+
+      <nav class="nav">
+        <button class="nav-link active" data-page="home" onclick="showPage('home')">Início</button>
+        <button class="nav-link" data-page="promo" onclick="showPage('promo')">Promoções</button>
+        <button class="nav-link" data-page="about" onclick="showPage('about')">Sobre</button>
+      </nav>
+
+      <button class="cart-trigger" onclick="showPage('cart')" aria-label="Abrir carrinho">
+        <span>Carrinho</span>
+        <span class="cart-badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- PÁGINA: INÍCIO -->
+    <section id="home" class="page active">
+      <div class="hero">
+        <span class="hero-tag">NOVA COLEÇÃO • STAR</span>
+        <h1>VISTA SUA VIBE</h1>
+        <p>Modelagem streetwear, algodão 100% penteado fio 30.1 e acabamento premium.</p>
+        <div class="hero-actions">
+          <button class="btn btn-white" onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">
+            VER COLEÇÃO
+          </button>
+          <button class="btn btn-outline-white" onclick="showPage('promo')">
+            OFERTAS ATÉ 30% OFF
+          </button>
+        </div>
+      </div>
+
+      <!-- Diferenciais -->
+      <div class="benefits">
+        <div class="benefit-item">
+          <strong>100% Algodão Premium</strong>
+          <span>Conforto térmico e toque macio</span>
+        </div>
+        <div class="benefit-item">
+          <strong>Troca Fácil</strong>
+          <span>Até 7 dias após o recebimento</span>
+        </div>
+        <div class="benefit-item">
+          <strong>Atendimento Direto</strong>
+          <span>Tire dúvidas e finalize no WhatsApp</span>
+        </div>
+      </div>
+
+      <div id="catalogo" class="section-header">
+        <div>
+          <h2>Best Sellers</h2>
+          <p>As peças mais pedidas da loja</p>
+        </div>
+      </div>
+
+      <!-- Grade gerada automaticamente pelo script.js -->
+      <div id="bestSellersGrid" class="grid"></div>
+    </section>
+
+    <!-- PÁGINA: DETALHES DO PRODUTO -->
+    <section id="produto" class="page">
+      <button class="back-btn" onclick="showPage('home')">← Voltar para a loja</button>
+
+      <div class="product-detail">
+        <div id="detailImg" class="img-big black">
+          <span class="shirt-icon">👕</span>
+          <span id="detailColorTag" class="color-tag">PRETO</span>
+        </div>
+
+        <div class="detail-info">
+          <span id="detailBadge" class="detail-tag">BEST SELLER</span>
+          <h1 id="detailName">Camisa Basic Preta</h1>
+          <div class="rating">⭐⭐⭐⭐⭐ <span>(127 avaliações verificadas)</span></div>
+
+          <div class="detail-prices">
+            <span id="detailOldPrice" class="old" style="display:none;"></span>
+            <span id="detailPrice" class="price big">R$ 119,90</span>
+          </div>
+
+          <p id="detailDesc" class="detail-desc">
+            Camiseta básica com caimento estruturado, gola em ribana canelada reforçada e tecido encorpado que não desbota fácil.
+          </p>
+
+          <div class="size-selector">
+            <div class="size-header">
+              <span>Selecione o tamanho:</span>
+              <span class="size-guide">Modelagem regular</span>
+            </div>
+            <div class="sizes" id="detailSizes">
+              <button type="button" onclick="selectDetailSize(this, 'P')">P</button>
+              <button type="button" onclick="selectDetailSize(this, 'M')">M</button>
+              <button type="button" class="active" onclick="selectDetailSize(this, 'G')">G</button>
+              <button type="button" onclick="selectDetailSize(this, 'GG')">GG</button>
+            </div>
+          </div>
+
+          <div class="detail-buttons">
+            <button id="detailAddBtn" class="btn btn-black">ADICIONAR AO CARRINHO</button>
+            <button id="detailWhatsBtn" class="btn btn-green">COMPRAR DIRETO NO WHATSAPP</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PÁGINA: PROMOÇÕES -->
+    <section id="promo" class="page">
+      <div class="hero hero-promo">
+        <span class="hero-tag">TEMPO LIMITADO</span>
+        <h1>ATÉ 30% OFF</h1>
+        <p>Aproveite condições especiais nas cores clássicas da Vibe Company.</p>
+      </div>
+
+      <div class="section-header">
+        <div>
+          <h2>Ofertas da Semana</h2>
+          <p>Estoque promocional sujeito à disponibilidade</p>
+        </div>
+      </div>
+
+      <div id="promoGrid" class="grid"></div>
+    </section>
+
+    <!-- PÁGINA: CARRINHO -->
+    <section id="cart" class="page">
+      <div class="section-header">
+        <div>
+          <h2>Meu Carrinho</h2>
+          <p>Revise seus itens e finalize seu pedido pelo WhatsApp</p>
+        </div>
+      </div>
+
+      <div class="cart-layout">
+        <div id="cartItems" class="cart-list"></div>
+
+        <div class="cart-summary">
+          <h3>Resumo do Pedido</h3>
+
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <strong id="subtotal">R$ 0,00</strong>
+          </div>
+          <div class="summary-row">
+            <span>Frete</span>
+            <strong id="shippingText">Grátis</strong>
+          </div>
+          <div class="summary-divider"></div>
+          <div class="summary-row total-price">
+            <span>Total</span>
+            <strong id="total">R$ 0,00</strong>
+          </div>
+
+          <div class="checkout-fields">
+            <label for="customerName">Seu nome</label>
+            <input type="text" id="customerName" placeholder="Ex: João Silva">
+
+            <label for="paymentMethod">Forma de pagamento</label>
+            <select id="paymentMethod">
+              <option value="Pix">Pix (Aprovação imediata)</option>
+              <option value="Cartão de Crédito">Cartão de Crédito</option>
+              <option value="Dinheiro / Na entrega">Dinheiro / Na entrega</option>
+            </select>
+
+            <label for="deliveryCity">Cidade / Bairro para entrega</label>
+            <input type="text" id="deliveryCity" placeholder="Ex: Cametá - Centro">
+          </div>
+
+          <button class="btn btn-green" onclick="checkoutWhatsApp()">
+            FINALIZAR PEDIDO NO WHATSAPP
+          </button>
+          <button class="btn btn-light" onclick="showPage('home')">
+            CONTINUAR COMPRANDO
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PÁGINA: SOBRE -->
+    <section id="about" class="page">
+      <div class="hero">
+        <span class="hero-tag">NOSSA HISTÓRIA</span>
+        <h1>NOSSA VIBE</h1>
+        <p>Nascida em Cametá - Pará, levando estilo minimalista e qualidade para todo o Brasil.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-card">
+          <h3>Qualidade em cada detalhe</h3>
+          <p>Trabalhamos com tecidos selecionados, costura reforçada ombro a ombro e modelagem pensada para durar no dia a dia.</p>
+        </div>
+        <div class="about-card">
+          <h3>Envio para todo o Brasil</h3>
+          <p>Entregamos rápido em Cametá e enviamos via Correios ou transportadora para qualquer cidade do país.</p>
+        </div>
+        <div class="about-card">
+          <h3>Canais Oficiais</h3>
+          <p>
+            <strong>Instagram:</strong> @vibecompany<br>
+            <strong>E-mail:</strong> contato@vibecompany.com.br<br>
+            <strong>Localização:</strong> Cametá - PA
+          </p>
+          <button class="btn btn-green" onclick="openDirectWhatsApp()">FALAR NO WHATSAPP</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <strong>VIBE COMPANY</strong>
+      <span>Cametá - Pará • Todos os direitos reservados</span>
+    </div>
+  </footer>
+
+  <!-- Notificação flutuante -->
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
