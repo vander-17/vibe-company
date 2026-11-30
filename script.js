@@ -33,11 +33,11 @@ const PRODUCTS = [
   { id: 'reg-3', name: 'Tank Top Ash', category: 'regata', imageFront: null, imageBack: null, shape: 'tank', color: 'grey', price: 89.90, oldPrice: null, promo: false, tag: 'REGATA', desc: 'Regata cinza mescla com toque suave.' },
   { id: 'reg-4', name: 'Tank Top Navy', category: 'regata', imageFront: null, imageBack: null, shape: 'tank', color: 'navy', price: 89.90, oldPrice: null, promo: false, tag: 'REGATA', desc: 'Regata azul marinho com modelagem versátil.' },
 
-  // 3. CAMISA BÁSICA (suas imagens reais em img/)
-  { id: 'bas-1', name: 'Camisa Basic Preta', category: 'basica', imageFront: 'img/basic-preta.png', imageBack: 'img/basic-preta-verso.png', shape: 'tee', color: 'black', price: 119.90, oldPrice: null, promo: false, tag: 'BÁSICA', desc: 'Camisa Basic V Company Preta — clique em FRONT / BACK para alternar frente e verso.' },
-  { id: 'bas-2', name: 'Camisa Basic Branca', category: 'basica', imageFront: 'img/basic-branca.png', imageBack: 'img/basic-branca-verso.png', shape: 'tee', color: 'white', price: 119.90, oldPrice: null, promo: false, tag: 'BÁSICA', desc: 'Camisa Basic V Company Branca — clique em FRONT / BACK para alternar frente e verso.' },
-  { id: 'bas-3', name: 'Camisa Basic Cinza', category: 'basica', imageFront: 'img/basic-cinza.png', imageBack: 'img/basic-cinza-verso.png', shape: 'tee', color: 'grey', price: 119.90, oldPrice: null, promo: false, tag: 'BÁSICA', desc: 'Camisa Basic V Company Cinza — clique em FRONT / BACK para alternar frente e verso.' },
-  { id: 'bas-4', name: 'Camisa Basic Vermelha', category: 'basica', imageFront: 'img/basic-vermelha.png', imageBack: 'img/basic-vermelha-verso.png', shape: 'tee', color: 'rose', price: 119.90, oldPrice: null, promo: false, tag: 'BÁSICA', desc: 'Camisa Basic V Company Vermelha — clique em FRONT / BACK para alternar frente e verso.' },
+  // 3. CAMISA BÁSICA (Frente e Verso em img/)
+  { id: 'bas-1', name: 'Camisa Basic Preta', category: 'basica', imageFront: 'img/basic-preta.png', imageBack: 'img/basic-preta-verso.png', shape: 'tee', color: 'black', price: 119.90, oldPrice: null, promo: false, tag: 'BÁSICA', desc: 'Camisa Basic V Company Preta — Frente e Verso.' },
+  { id: 'bas-2', name: 'Camisa Basic Branca', category: 'basica', imageFront: 'img/basic-branca.png', imageBack: 'img/basic-branca-verso.png', shape: 'tee', color: 'white', price: 119.90, oldPrice: null, promo: false, tag: 'BÁSICA', desc: 'Camisa Basic V Company Branca — Frente e Verso.' },
+  { id: 'bas-3', name: 'Camisa Basic Cinza', category: 'basica', imageFront: 'img/basic-cinza.png', imageBack: 'img/basic-cinza-verso.png', shape: 'tee', color: 'grey', price: 119.90, oldPrice: null, promo: false, tag: 'BÁSICA', desc: 'Camisa Basic V Company Cinza — Frente e Verso.' },
+  { id: 'bas-4', name: 'Camisa Basic Vermelha', category: 'basica', imageFront: 'img/basic-vermelha.png', imageBack: 'img/basic-vermelha-verso.png', shape: 'tee', color: 'rose', price: 119.90, oldPrice: null, promo: false, tag: 'BÁSICA', desc: 'Camisa Basic V Company Vermelha — Frente e Verso.' },
 
   // 4. MOLETOM
   { id: 'mol-1', name: 'Crewneck Sand', category: 'moletom', imageFront: null, imageBack: null, shape: 'hoodie', color: 'sand', price: 199.90, oldPrice: null, promo: false, tag: 'MOLETOM', desc: 'Moletom areia estruturado com ótimo caimento.' },
@@ -57,9 +57,10 @@ function renderRealisticHangerSVG() {
     <div class="realistic-hanger">
       <svg viewBox="0 0 120 44" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M60 17 C60 12.5 54.5 12 54.5 7.5 C54.5 4.2 57 2 60 2 C63.2 2 65.5 4.5 65.5 7.5 C65.5 9.6 64 11 62.2 12"
-              stroke="#3f3f46" stroke-width="2.4" stroke-linecap="round"/>
+              stroke="#52525b" stroke-width="2.4" stroke-linecap="round"/>
         <path d="M60 17 C54 21 26 28 13 33.5 C10.2 34.7 10.8 38 14.2 38 L105.8 38 C109.2 38 109.8 34.7 107 33.5 C94 28 66 21 60 17 Z"
-              fill="#d4d4d8" stroke="#52525b" stroke-width="1.6" stroke-linejoin="round"/>
+              fill="#cbd5e1" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round"/>
+        <line x1="22" y1="34.5" x2="98" y2="34.5" stroke="#94a3b8" stroke-width="1.3" stroke-linecap="round"/>
       </svg>
     </div>
   `;
@@ -67,7 +68,7 @@ function renderRealisticHangerSVG() {
 
 function renderGarmentSVG(product, side = 'front') {
   const pal = PALETTE[product.color] || PALETTE.black;
-  const label = side === 'back' ? 'BACK' : 'VIBE';
+  const label = side === 'back' ? 'VERSO' : product.name.split(' ')[0].toUpperCase();
 
   if (product.shape === 'tank') {
     return `
@@ -114,13 +115,23 @@ function renderGarmentVisual(product, side = 'front') {
     : (product.imageFront || product.imageBack);
 
   if (chosenSrc) {
-    return `<img src="${chosenSrc}" alt="${product.name}" onerror="this.onerror=null; this.outerHTML=renderGarmentSVG(PRODUCTS.find(p=>p.id==='${product.id}')||{}, '${side}');">`;
+    return `<img src="${chosenSrc}" alt="${product.name} (${side === 'back' ? 'Verso' : 'Frente'})" onerror="this.onerror=null; this.replaceWith(createFallbackElement('${product.id}', '${side}'));">`;
   }
   return renderGarmentSVG(product, side);
 }
 
+function createFallbackElement(productId, side) {
+  const product = PRODUCTS.find(p => p.id === productId) || PRODUCTS[0];
+  const wrapper = document.createElement('div');
+  wrapper.style.width = '100%';
+  wrapper.style.height = '100%';
+  wrapper.innerHTML = renderGarmentSVG(product, side);
+  return wrapper.firstElementChild;
+}
+
 let cart = JSON.parse(localStorage.getItem('vibe_cart')) || [];
 let selectedSizes = {};
+let selectedSides = {};
 let currentDetailProduct = PRODUCTS[0];
 let currentDetailSize = 'G';
 let currentDetailSide = 'front';
@@ -140,7 +151,7 @@ function showToast(message) {
   clearTimeout(window.toastTimer);
   window.toastTimer = setTimeout(() => {
     toast.classList.remove('show');
-  }, 2500);
+  }, 2600);
 }
 
 function showPage(pageId) {
@@ -163,23 +174,61 @@ function scrollToCategory(sectionId, btn = null) {
   setTimeout(() => {
     const el = document.getElementById(sectionId);
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }, 40);
+  }, 50);
 }
 
-function createHangerItem(product, index) {
+function switchItemSide(productId, side, btn, scopeId = null) {
+  selectedSides[productId] = side;
+  const container = scopeId ? document.getElementById(scopeId) : btn.closest('.hanger-item');
+  if (!container) return;
+
+  const visualBox = container.querySelector('.garment-visual');
+  const product = PRODUCTS.find(p => p.id === productId);
+  if (visualBox && product) {
+    const badgeHtml = product.promo ? `<span class="promo-tag-floating">${product.tag}</span>` : '';
+    visualBox.innerHTML = `${badgeHtml}${renderGarmentVisual(product, side)}`;
+  }
+
+  container.querySelectorAll('.view-toggle-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.side === side);
+  });
+}
+
+function createHangerItem(product, index, trackId) {
   if (!selectedSizes[product.id]) selectedSizes[product.id] = 'G';
+  if (!selectedSides[product.id]) selectedSides[product.id] = 'front';
+
   const activeSize = selectedSizes[product.id];
+  const activeSide = selectedSides[product.id];
+  const uniqueCardId = `${trackId}-${product.id}-${index}`;
 
   return `
-    <div class="hanger-item ${index === 0 ? 'active' : ''}" onclick="openProductDetail('${product.id}')">
+    <div id="${uniqueCardId}" class="hanger-item ${index === 0 ? 'active' : ''}"
+         onmouseenter="setActiveHanger(this, false)"
+         onclick="setActiveHanger(this, true)">
       ${renderRealisticHangerSVG()}
 
-      <div class="garment-visual">
+      <div class="garment-visual" ondblclick="event.stopPropagation(); openProductDetail('${product.id}', selectedSides['${product.id}'] || 'front')">
         ${product.promo ? `<span class="promo-tag-floating">${product.tag}</span>` : ''}
-        ${renderGarmentVisual(product, 'front')}
+        ${renderGarmentVisual(product, activeSide)}
       </div>
 
-      <div class="garment-meta">
+      <div class="view-toggle-bar" onclick="event.stopPropagation()">
+        <button type="button"
+                class="view-toggle-btn ${activeSide === 'front' ? 'active' : ''}"
+                data-side="front"
+                onclick="switchItemSide('${product.id}', 'front', this, '${uniqueCardId}')">
+          Frente
+        </button>
+        <button type="button"
+                class="view-toggle-btn ${activeSide === 'back' ? 'active' : ''}"
+                data-side="back"
+                onclick="switchItemSide('${product.id}', 'back', this, '${uniqueCardId}')">
+          Verso
+        </button>
+      </div>
+
+      <div class="garment-meta" onclick="event.stopPropagation(); openProductDetail('${product.id}', selectedSides['${product.id}'] || 'front')">
         <div class="garment-name">${product.name}</div>
         <div class="garment-price-wrap">
           ${product.oldPrice ? `<span class="garment-old">${formatBRL(product.oldPrice)}</span>` : ''}
@@ -205,10 +254,25 @@ function createHangerItem(product, index) {
   `;
 }
 
+function setActiveHanger(itemEl, shouldCenter = false) {
+  const track = itemEl.parentElement;
+  if (!track) return;
+  track.querySelectorAll('.hanger-item').forEach(el => el.classList.remove('active'));
+  itemEl.classList.add('active');
+  if (shouldCenter) {
+    itemEl.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  }
+}
+
 function slideRack(trackId, direction) {
   const track = document.getElementById(trackId);
   if (!track) return;
-  track.scrollBy({ left: direction * 230, behavior: 'smooth' });
+  const items = Array.from(track.querySelectorAll('.hanger-item'));
+  if (!items.length) return;
+
+  const currentIdx = items.findIndex(el => el.classList.contains('active'));
+  const nextIdx = Math.max(0, Math.min(items.length - 1, (currentIdx === -1 ? 0 : currentIdx) + direction));
+  setActiveHanger(items[nextIdx], true);
 }
 
 function renderAllRacks() {
@@ -234,7 +298,7 @@ function renderAllRacks() {
         <div class="rack-stage">
           <div class="rack-bar"></div>
           <div id="${trackId}" class="rack-track">
-            ${items.map((prod, idx) => createHangerItem(prod, idx)).join('')}
+            ${items.map((prod, idx) => createHangerItem(prod, idx, trackId)).join('')}
           </div>
         </div>
       </section>
@@ -247,13 +311,17 @@ function renderAllRacks() {
       <div class="section-header">
         <div>
           <h2>Ofertas da Semana</h2>
-          <p>Clique em qualquer peça para ver Frente e Verso</p>
+          <p>Passe o mouse ou clique na peça para ver Frente e Verso</p>
+        </div>
+        <div class="rack-controls">
+          <button type="button" class="rack-arrow" aria-label="Anterior" onclick="slideRack('track-promo-page', -1)">‹</button>
+          <button type="button" class="rack-arrow" aria-label="Próximo" onclick="slideRack('track-promo-page', 1)">›</button>
         </div>
       </div>
       <div class="rack-stage">
         <div class="rack-bar"></div>
         <div id="track-promo-page" class="rack-track">
-          ${promoItems.map((prod, idx) => createHangerItem(prod, idx)).join('')}
+          ${promoItems.map((prod, idx) => createHangerItem(prod, idx, 'track-promo-page')).join('')}
         </div>
       </div>
     </section>
@@ -267,24 +335,20 @@ function selectCardSize(productId, size, btn) {
   btn.classList.add('active');
 }
 
-function syncDetailUI() {
+function updateDetailVisual() {
   document.getElementById('detailVisual').innerHTML = renderGarmentVisual(currentDetailProduct, currentDetailSide);
-
-  const sw = document.getElementById('detailSideSwitch');
-  sw.classList.toggle('is-back', currentDetailSide === 'back');
-
-  document.querySelectorAll('#detailSideSwitch .side-option').forEach(btn => {
+  document.querySelectorAll('#detailSideSwitch button').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.side === currentDetailSide);
   });
 }
 
-function openProductDetail(productId) {
+function openProductDetail(productId, side = 'front') {
   const product = PRODUCTS.find(p => p.id === productId);
   if (!product) return;
 
   currentDetailProduct = product;
   currentDetailSize = selectedSizes[productId] || 'G';
-  currentDetailSide = 'front';
+  currentDetailSide = side;
 
   document.getElementById('detailBadge').textContent = product.tag;
   document.getElementById('detailName').textContent = product.name;
@@ -299,29 +363,18 @@ function openProductDetail(productId) {
     oldEl.style.display = 'none';
   }
 
-  // Miniaturas da mesma categoria para alternar rápido como no vídeo
-  const siblings = PRODUCTS.filter(p => p.category === product.category && p.promo === product.promo).slice(0, 4);
-  document.getElementById('detailVariants').innerHTML = siblings.map(item => `
-    <button type="button"
-            class="variant-chip ${item.id === product.id ? 'active' : ''}"
-            title="${item.name}"
-            onclick="openProductDetail('${item.id}')">
-      ${renderGarmentVisual(item, 'front')}
-    </button>
-  `).join('');
-
   document.querySelectorAll('#detailSizes button').forEach(btn => {
     btn.classList.toggle('active', btn.textContent === currentDetailSize);
   });
 
-  syncDetailUI();
+  updateDetailVisual();
 
   document.getElementById('detailAddBtn').onclick = () => {
     addToCart(product.id, currentDetailSize);
   };
 
   document.getElementById('detailWhatsBtn').onclick = () => {
-    const msg = `Olá Vibe Company! Tenho interesse na *${product.name}* (Tamanho: *${currentDetailSize}*, lado: *${currentDetailSide.toUpperCase()}*) no valor de *${formatBRL(product.price)}*.`;
+    const msg = `Olá Vibe Company! Tenho interesse na *${product.name}* (Tamanho: *${currentDetailSize}*) no valor de *${formatBRL(product.price)}*.`;
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
   };
 
@@ -330,7 +383,7 @@ function openProductDetail(productId) {
 
 function setDetailSide(side) {
   currentDetailSide = side;
-  syncDetailUI();
+  updateDetailVisual();
 }
 
 function selectDetailSize(btn, size) {
