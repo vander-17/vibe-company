@@ -344,14 +344,14 @@ html, body {
   z-index: 10;
 }
 
-/* Cabide realista encaixado no trilho */
+/* Cabide realista posicionado por trás da camisa com gancho na barra */
 .realistic-hanger {
-  width: 92px;
-  height: 30px;
-  margin-top: -6px;
-  margin-bottom: -14px;
+  width: 96px;
+  height: 36px;
+  margin-top: -12px;
+  margin-bottom: -16px;
   position: relative;
-  z-index: 4;
+  z-index: 1;
   pointer-events: none;
   transition: transform 0.28s ease;
 }
@@ -365,10 +365,10 @@ html, body {
   width: 100%;
   height: 100%;
   overflow: visible;
-  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.16));
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.14));
 }
 
-/* Área visual da peça */
+/* Camisa fica na frente do corpo do cabide, parecendo vestida nele */
 .garment-visual {
   width: 165px;
   height: 148px;
@@ -376,6 +376,7 @@ html, body {
   align-items: center;
   justify-content: center;
   position: relative;
+  z-index: 2;
   overflow: hidden;
   border-radius: 10px;
 }
@@ -392,20 +393,7 @@ html, body {
   100% { transform: rotate(0deg); }
 }
 
-/* Imagem com suporte a alternar Frente (esquerda) / Costas (direita) */
-.garment-visual img.photo-view {
-  width: 200%;
-  max-width: none;
-  height: 100%;
-  object-fit: contain;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.14));
-}
-
-.garment-visual img.photo-view.show-back {
-  transform: translateX(-50%);
-}
-
+.garment-visual img,
 .garment-svg {
   width: 100%;
   height: 100%;
@@ -606,21 +594,13 @@ html, body {
   justify-content: center;
 }
 
-.detail-visual img.photo-view {
-  width: 200%;
-  max-width: none;
-  height: 100%;
-  object-fit: contain;
-  transition: transform 0.35s ease;
-}
-
-.detail-visual img.photo-view.show-back {
-  transform: translateX(-50%);
-}
-
+.detail-visual img,
 .detail-visual .garment-svg {
+  max-width: 100%;
+  max-height: 100%;
   width: 100%;
   height: 100%;
+  object-fit: contain;
 }
 
 .detail-side-switch {
@@ -718,15 +698,11 @@ html, body {
   padding: 4px;
 }
 
-.cart-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
+.cart-thumb img,
 .cart-thumb .garment-svg {
   width: 100%;
   height: 100%;
+  object-fit: contain;
 }
 
 .cart-item-info { flex: 1; min-width: 0; }
@@ -876,7 +852,12 @@ html, body {
   .rack-stage { padding: 30px 0 46px; }
   .rack-track { gap: 22px; padding: 0 36px 26px; justify-content: center; }
   .hanger-item { flex: 0 0 210px; }
-  .realistic-hanger { width: 104px; height: 34px; margin-bottom: -16px; }
+  .realistic-hanger {
+    width: 108px;
+    height: 40px;
+    margin-top: -14px;
+    margin-bottom: -18px;
+  }
   .garment-visual { width: 185px; height: 162px; }
 
   .hero { padding: 56px 40px; }

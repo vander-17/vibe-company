@@ -4,7 +4,7 @@ const WHATSAPP_NUMBER = '5591999999999';
 const CATEGORIES = [
   { id: 'cat-promocao', title: 'Promoção', subtitle: '4 peças em oferta especial', filter: p => p.promo === true },
   { id: 'cat-regata', title: 'Regata', subtitle: '4 regatas leves para o dia a dia', filter: p => !p.promo && p.category === 'regata' },
-  { id: 'cat-basica', title: 'Camisa Básica', subtitle: '4 camisas básicas V Company • Frente e Costas', filter: p => !p.promo && p.category === 'basica' },
+  { id: 'cat-basica', title: 'Camisa Básica', subtitle: '4 camisas básicas V Company • Frente e Verso', filter: p => !p.promo && p.category === 'basica' },
   { id: 'cat-moletom', title: 'Moletom', subtitle: '4 moletons encorpados', filter: p => !p.promo && p.category === 'moletom' },
   { id: 'cat-streetwear', title: 'Streetwear', subtitle: '4 peças urbanas em destaque', filter: p => !p.promo && p.category === 'streetwear' }
 ];
@@ -22,46 +22,45 @@ const PALETTE = {
 // 4 peças em cada uma das 5 categorias
 const PRODUCTS = [
   // 1. PROMOÇÃO
-  { id: 'promo-1', name: 'Basic Preta (30% OFF)', category: 'basica', image: 'img/basic-preta.png', shape: 'tee', color: 'black', price: 83.93, oldPrice: 119.90, promo: true, tag: '-30%', desc: 'Camisa Basic Preta V Company com desconto promocional.' },
-  { id: 'promo-2', name: 'Basic Branca (25% OFF)', category: 'basica', image: 'img/basic-branca.png', shape: 'tee', color: 'white', price: 89.90, oldPrice: 119.90, promo: true, tag: '-25%', desc: 'Camisa Basic Branca V Company com desconto especial.' },
-  { id: 'promo-3', name: 'Core Hoodie Grey (20% OFF)', category: 'moletom', image: null, shape: 'hoodie', color: 'grey', price: 159.90, oldPrice: 199.90, promo: true, tag: '-20%', desc: 'Moletom cinza macio com capuz e bolso canguru.' },
-  { id: 'promo-4', name: 'Boxy Tee Olive (20% OFF)', category: 'streetwear', image: null, shape: 'boxy', color: 'green', price: 111.90, oldPrice: 139.90, promo: true, tag: '-20%', desc: 'Camiseta boxy streetwear verde oliva em oferta.' },
+  { id: 'promo-1', name: 'Basic Preta (30% OFF)', category: 'basica', imageFront: 'img/basic-preta.png', imageBack: 'img/basic-preta-verso.png', shape: 'tee', color: 'black', price: 83.93, oldPrice: 119.90, promo: true, tag: '-30%', desc: 'Camisa Basic Preta V Company com desconto promocional.' },
+  { id: 'promo-2', name: 'Basic Branca (25% OFF)', category: 'basica', imageFront: 'img/basic-branca.png', imageBack: 'img/basic-branca-verso.png', shape: 'tee', color: 'white', price: 89.90, oldPrice: 119.90, promo: true, tag: '-25%', desc: 'Camisa Basic Branca V Company com desconto especial.' },
+  { id: 'promo-3', name: 'Core Hoodie Grey (20% OFF)', category: 'moletom', imageFront: null, imageBack: null, shape: 'hoodie', color: 'grey', price: 159.90, oldPrice: 199.90, promo: true, tag: '-20%', desc: 'Moletom cinza macio com capuz e bolso canguru.' },
+  { id: 'promo-4', name: 'Boxy Tee Olive (20% OFF)', category: 'streetwear', imageFront: null, imageBack: null, shape: 'boxy', color: 'green', price: 111.90, oldPrice: 139.90, promo: true, tag: '-20%', desc: 'Camiseta boxy streetwear verde oliva em oferta.' },
 
   // 2. REGATA
-  { id: 'reg-1', name: 'Tank Top Onyx', category: 'regata', image: null, shape: 'tank', color: 'black', price: 89.90, oldPrice: null, promo: false, tag: 'REGATA', desc: 'Regata preta com caimento limpo e acabamento reforçado.' },
-  { id: 'reg-2', name: 'Tank Top Cloud', category: 'regata', image: null, shape: 'tank', color: 'white', price: 89.90, oldPrice: null, promo: false, tag: 'REGATA', desc: 'Regata branca confortável para calor e treinos.' },
-  { id: 'reg-3', name: 'Tank Top Ash', category: 'regata', image: null, shape: 'tank', color: 'grey', price: 89.90, oldPrice: null, promo: false, tag: 'REGATA', desc: 'Regata cinza mescla com toque suave.' },
-  { id: 'reg-4', name: 'Tank Top Navy', category: 'regata', image: null, shape: 'tank', color: 'navy', price: 89.90, oldPrice: null, promo: false, tag: 'REGATA', desc: 'Regata azul marinho com modelagem versátil.' },
+  { id: 'reg-1', name: 'Tank Top Onyx', category: 'regata', imageFront: null, imageBack: null, shape: 'tank', color: 'black', price: 89.90, oldPrice: null, promo: false, tag: 'REGATA', desc: 'Regata preta com caimento limpo e acabamento reforçado.' },
+  { id: 'reg-2', name: 'Tank Top Cloud', category: 'regata', imageFront: null, imageBack: null, shape: 'tank', color: 'white', price: 89.90, oldPrice: null, promo: false, tag: 'REGATA', desc: 'Regata branca confortável para calor e treinos.' },
+  { id: 'reg-3', name: 'Tank Top Ash', category: 'regata', imageFront: null, imageBack: null, shape: 'tank', color: 'grey', price: 89.90, oldPrice: null, promo: false, tag: 'REGATA', desc: 'Regata cinza mescla com toque suave.' },
+  { id: 'reg-4', name: 'Tank Top Navy', category: 'regata', imageFront: null, imageBack: null, shape: 'tank', color: 'navy', price: 89.90, oldPrice: null, promo: false, tag: 'REGATA', desc: 'Regata azul marinho com modelagem versátil.' },
 
-  // 3. CAMISA BÁSICA (4 imagens reais da linha básica)
-  { id: 'bas-1', name: 'Camisa Basic Preta', category: 'basica', image: 'img/basic-preta.png', shape: 'tee', color: 'black', price: 119.90, oldPrice: null, promo: false, tag: 'BÁSICA', desc: 'Camisa Basic V Company Preta com emblema frontal e costas limpas.' },
-  { id: 'bas-2', name: 'Camisa Basic Branca', category: 'basica', image: 'img/basic-branca.png', shape: 'tee', color: 'white', price: 119.90, oldPrice: null, promo: false, tag: 'BÁSICA', desc: 'Camisa Basic V Company Branca com emblema azul frontal e costas limpas.' },
-  { id: 'bas-3', name: 'Camisa Basic Cinza', category: 'basica', image: 'img/basic-cinza.png', shape: 'tee', color: 'grey', price: 119.90, oldPrice: null, promo: false, tag: 'BÁSICA', desc: 'Camisa Basic V Company Cinza com emblema frontal e costas limpas.' },
-  { id: 'bas-4', name: 'Camisa Basic Vermelha', category: 'basica', image: 'img/basic-vermelha.png', shape: 'tee', color: 'rose', price: 119.90, oldPrice: null, promo: false, tag: 'BÁSICA', desc: 'Camisa Basic V Company Vermelha com emblema frontal e costas limpas.' },
+  // 3. CAMISA BÁSICA (Frente e Verso em img/)
+  { id: 'bas-1', name: 'Camisa Basic Preta', category: 'basica', imageFront: 'img/basic-preta.png', imageBack: 'img/basic-preta-verso.png', shape: 'tee', color: 'black', price: 119.90, oldPrice: null, promo: false, tag: 'BÁSICA', desc: 'Camisa Basic V Company Preta — Frente e Verso.' },
+  { id: 'bas-2', name: 'Camisa Basic Branca', category: 'basica', imageFront: 'img/basic-branca.png', imageBack: 'img/basic-branca-verso.png', shape: 'tee', color: 'white', price: 119.90, oldPrice: null, promo: false, tag: 'BÁSICA', desc: 'Camisa Basic V Company Branca — Frente e Verso.' },
+  { id: 'bas-3', name: 'Camisa Basic Cinza', category: 'basica', imageFront: 'img/basic-cinza.png', imageBack: 'img/basic-cinza-verso.png', shape: 'tee', color: 'grey', price: 119.90, oldPrice: null, promo: false, tag: 'BÁSICA', desc: 'Camisa Basic V Company Cinza — Frente e Verso.' },
+  { id: 'bas-4', name: 'Camisa Basic Vermelha', category: 'basica', imageFront: 'img/basic-vermelha.png', imageBack: 'img/basic-vermelha-verso.png', shape: 'tee', color: 'rose', price: 119.90, oldPrice: null, promo: false, tag: 'BÁSICA', desc: 'Camisa Basic V Company Vermelha — Frente e Verso.' },
 
   // 4. MOLETOM
-  { id: 'mol-1', name: 'Crewneck Sand', category: 'moletom', image: null, shape: 'hoodie', color: 'sand', price: 199.90, oldPrice: null, promo: false, tag: 'MOLETOM', desc: 'Moletom areia estruturado com ótimo caimento.' },
-  { id: 'mol-2', name: 'Crewneck Rose', category: 'moletom', image: null, shape: 'hoodie', color: 'rose', price: 199.90, oldPrice: null, promo: false, tag: 'MOLETOM', desc: 'Moletom tom suave com interior felpado macio.' },
-  { id: 'mol-3', name: 'Crewneck Black', category: 'moletom', image: null, shape: 'hoodie', color: 'black', price: 199.90, oldPrice: null, promo: false, tag: 'MOLETOM', desc: 'Moletom preto minimalista e resistente.' },
-  { id: 'mol-4', name: 'Crewneck Navy', category: 'moletom', image: null, shape: 'hoodie', color: 'navy', price: 199.90, oldPrice: null, promo: false, tag: 'MOLETOM', desc: 'Moletom azul marinho com punhos firmes.' },
+  { id: 'mol-1', name: 'Crewneck Sand', category: 'moletom', imageFront: null, imageBack: null, shape: 'hoodie', color: 'sand', price: 199.90, oldPrice: null, promo: false, tag: 'MOLETOM', desc: 'Moletom areia estruturado com ótimo caimento.' },
+  { id: 'mol-2', name: 'Crewneck Rose', category: 'moletom', imageFront: null, imageBack: null, shape: 'hoodie', color: 'rose', price: 199.90, oldPrice: null, promo: false, tag: 'MOLETOM', desc: 'Moletom tom suave com interior felpado macio.' },
+  { id: 'mol-3', name: 'Crewneck Black', category: 'moletom', imageFront: null, imageBack: null, shape: 'hoodie', color: 'black', price: 199.90, oldPrice: null, promo: false, tag: 'MOLETOM', desc: 'Moletom preto minimalista e resistente.' },
+  { id: 'mol-4', name: 'Crewneck Navy', category: 'moletom', imageFront: null, imageBack: null, shape: 'hoodie', color: 'navy', price: 199.90, oldPrice: null, promo: false, tag: 'MOLETOM', desc: 'Moletom azul marinho com punhos firmes.' },
 
   // 5. STREETWEAR
-  { id: 'str-1', name: 'Street Boxy Black', category: 'streetwear', image: null, shape: 'boxy', color: 'black', price: 139.90, oldPrice: null, promo: false, tag: 'STREETWEAR', desc: 'Modelagem boxy ampla e contemporânea em preto.' },
-  { id: 'str-2', name: 'Street Boxy Sand', category: 'streetwear', image: null, shape: 'boxy', color: 'sand', price: 139.90, oldPrice: null, promo: false, tag: 'STREETWEAR', desc: 'Peça streetwear em areia com visual urbano.' },
-  { id: 'str-3', name: 'Street Hoodie Green', category: 'streetwear', image: null, shape: 'hoodie', color: 'green', price: 219.90, oldPrice: null, promo: false, tag: 'STREETWEAR', desc: 'Moletom streetwear verde com presença marcante.' },
-  { id: 'str-4', name: 'Street Boxy Navy', category: 'streetwear', image: null, shape: 'boxy', color: 'navy', price: 139.90, oldPrice: null, promo: false, tag: 'STREETWEAR', desc: 'Camiseta boxy marinho com estampa discreta Vibe.' }
+  { id: 'str-1', name: 'Street Boxy Black', category: 'streetwear', imageFront: null, imageBack: null, shape: 'boxy', color: 'black', price: 139.90, oldPrice: null, promo: false, tag: 'STREETWEAR', desc: 'Modelagem boxy ampla e contemporânea em preto.' },
+  { id: 'str-2', name: 'Street Boxy Sand', category: 'streetwear', imageFront: null, imageBack: null, shape: 'boxy', color: 'sand', price: 139.90, oldPrice: null, promo: false, tag: 'STREETWEAR', desc: 'Peça streetwear em areia com visual urbano.' },
+  { id: 'str-3', name: 'Street Hoodie Green', category: 'streetwear', imageFront: null, imageBack: null, shape: 'hoodie', color: 'green', price: 219.90, oldPrice: null, promo: false, tag: 'STREETWEAR', desc: 'Moletom streetwear verde com presença marcante.' },
+  { id: 'str-4', name: 'Street Boxy Navy', category: 'streetwear', imageFront: null, imageBack: null, shape: 'boxy', color: 'navy', price: 139.90, oldPrice: null, promo: false, tag: 'STREETWEAR', desc: 'Camiseta boxy marinho com estampa discreta Vibe.' }
 ];
 
-// Cabide realista em SVG com gancho metálico e ombros anatômicos
 function renderRealisticHangerSVG() {
   return `
     <div class="realistic-hanger">
-      <svg viewBox="0 0 110 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M55 15 C55 10 50 10 50 6.5 C50 3.8 52.3 2 55 2 C57.8 2 60 4.2 60 6.8 C60 8.5 58.6 9.6 57.3 10.5"
-              stroke="#6b7280" stroke-width="2.3" stroke-linecap="round"/>
-        <path d="M55 15 L14 27.5 C10.8 28.5 10.5 31.8 13.8 32.2 L96.2 32.2 C99.5 31.8 99.2 28.5 96 27.5 Z"
-              fill="#d4d4d8" stroke="#71717a" stroke-width="1.6" stroke-linejoin="round"/>
-        <line x1="22" y1="29.5" x2="88" y2="29.5" stroke="#a1a1aa" stroke-width="1.2" stroke-linecap="round"/>
+      <svg viewBox="0 0 120 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M60 17 C60 12.5 54.5 12 54.5 7.5 C54.5 4.2 57 2 60 2 C63.2 2 65.5 4.5 65.5 7.5 C65.5 9.6 64 11 62.2 12"
+              stroke="#52525b" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M60 17 C54 21 26 28 13 33.5 C10.2 34.7 10.8 38 14.2 38 L105.8 38 C109.2 38 109.8 34.7 107 33.5 C94 28 66 21 60 17 Z"
+              fill="#cbd5e1" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round"/>
+        <line x1="22" y1="34.5" x2="98" y2="34.5" stroke="#94a3b8" stroke-width="1.3" stroke-linecap="round"/>
       </svg>
     </div>
   `;
@@ -69,7 +68,7 @@ function renderRealisticHangerSVG() {
 
 function renderGarmentSVG(product, side = 'front') {
   const pal = PALETTE[product.color] || PALETTE.black;
-  const label = side === 'back' ? 'VIBE CO.' : product.name.split(' ')[0].toUpperCase();
+  const label = side === 'back' ? 'VERSO' : product.name.split(' ')[0].toUpperCase();
 
   if (product.shape === 'tank') {
     return `
@@ -111,11 +110,23 @@ function renderGarmentSVG(product, side = 'front') {
 }
 
 function renderGarmentVisual(product, side = 'front') {
-  if (product.image) {
-    const backClass = side === 'back' ? 'show-back' : '';
-    return `<img class="photo-view ${backClass}" src="${product.image}" alt="${product.name} (${side === 'back' ? 'Costas' : 'Frente'})">`;
+  const chosenSrc = side === 'back'
+    ? (product.imageBack || product.imageFront)
+    : (product.imageFront || product.imageBack);
+
+  if (chosenSrc) {
+    return `<img src="${chosenSrc}" alt="${product.name} (${side === 'back' ? 'Verso' : 'Frente'})" onerror="this.onerror=null; this.replaceWith(createFallbackElement('${product.id}', '${side}'));">`;
   }
   return renderGarmentSVG(product, side);
+}
+
+function createFallbackElement(productId, side) {
+  const product = PRODUCTS.find(p => p.id === productId) || PRODUCTS[0];
+  const wrapper = document.createElement('div');
+  wrapper.style.width = '100%';
+  wrapper.style.height = '100%';
+  wrapper.innerHTML = renderGarmentSVG(product, side);
+  return wrapper.firstElementChild;
 }
 
 let cart = JSON.parse(localStorage.getItem('vibe_cart')) || [];
@@ -197,7 +208,7 @@ function createHangerItem(product, index, trackId) {
          onclick="setActiveHanger(this, true)">
       ${renderRealisticHangerSVG()}
 
-      <div class="garment-visual" ondblclick="event.stopPropagation(); openProductDetail('${product.id}', '${activeSide}')">
+      <div class="garment-visual" ondblclick="event.stopPropagation(); openProductDetail('${product.id}', selectedSides['${product.id}'] || 'front')">
         ${product.promo ? `<span class="promo-tag-floating">${product.tag}</span>` : ''}
         ${renderGarmentVisual(product, activeSide)}
       </div>
@@ -213,7 +224,7 @@ function createHangerItem(product, index, trackId) {
                 class="view-toggle-btn ${activeSide === 'back' ? 'active' : ''}"
                 data-side="back"
                 onclick="switchItemSide('${product.id}', 'back', this, '${uniqueCardId}')">
-          Costas
+          Verso
         </button>
       </div>
 
@@ -300,7 +311,7 @@ function renderAllRacks() {
       <div class="section-header">
         <div>
           <h2>Ofertas da Semana</h2>
-          <p>Passe o mouse na camisa para ver Frente e Costas</p>
+          <p>Passe o mouse ou clique na peça para ver Frente e Verso</p>
         </div>
         <div class="rack-controls">
           <button type="button" class="rack-arrow" aria-label="Anterior" onclick="slideRack('track-promo-page', -1)">‹</button>
@@ -394,7 +405,8 @@ function addToCart(productId, forcedSize = null) {
     cart.push({
       id: product.id,
       name: product.name,
-      image: product.image,
+      imageFront: product.imageFront,
+      imageBack: product.imageBack,
       shape: product.shape,
       color: product.color,
       price: product.price,
