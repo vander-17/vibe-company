@@ -1,14 +1,14 @@
 :root {
-  --bg: #f7f7f8;
+  --bg: #ffffff;
   --surface: #ffffff;
+  --rack-bg: #f4f4f5;
   --text: #111111;
-  --muted: #666666;
-  --border: #e5e5e7;
+  --muted: #6b7280;
+  --border: #e5e7eb;
   --black: #0f0f10;
   --green: #25D366;
   --green-dark: #1ebe5b;
   --red: #e53935;
-  --radius: 14px;
 }
 
 * {
@@ -30,7 +30,7 @@ html, body {
 
 .container {
   width: 100%;
-  max-width: 1180px;
+  max-width: 1220px;
   margin: 0 auto;
   padding: 0 16px;
 }
@@ -43,14 +43,15 @@ html, body {
   text-align: center;
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.8px;
+  letter-spacing: 0.9px;
   padding: 8px 12px;
 }
 
 /* Header fixo responsivo */
 .header {
   width: 100%;
-  background: var(--surface);
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
@@ -72,7 +73,7 @@ html, body {
   border: none;
   font-size: 16px;
   font-weight: 800;
-  letter-spacing: 2px;
+  letter-spacing: 2.5px;
   color: var(--black);
   cursor: pointer;
   white-space: nowrap;
@@ -85,7 +86,7 @@ html, body {
   background: var(--black);
   color: #fff;
   border: none;
-  padding: 7px 12px;
+  padding: 7px 13px;
   border-radius: 999px;
   font-size: 12px;
   font-weight: 600;
@@ -140,7 +141,7 @@ html, body {
 /* Páginas */
 .page {
   display: none;
-  padding: 20px 0 52px;
+  padding: 20px 0 56px;
   min-height: calc(100vh - 160px);
 }
 
@@ -150,7 +151,7 @@ html, body {
 
 /* Hero Banner */
 .hero {
-  background: linear-gradient(135deg, #0b0b0c 0%, #232326 100%);
+  background: #0f0f10;
   color: #fff;
   border-radius: 18px;
   padding: 36px 20px;
@@ -159,7 +160,7 @@ html, body {
 }
 
 .hero-promo {
-  background: linear-gradient(135deg, #161618 0%, #2c1616 100%);
+  background: linear-gradient(135deg, #111113 0%, #2a1212 100%);
 }
 
 .hero-tag {
@@ -195,13 +196,13 @@ html, body {
   margin: 0 auto;
 }
 
-/* Atalho das 5 categorias */
+/* Pílulas das 5 categorias */
 .category-pills {
   display: flex;
   gap: 8px;
   overflow-x: auto;
   padding-bottom: 8px;
-  margin-bottom: 24px;
+  margin-bottom: 28px;
   scrollbar-width: none;
 }
 
@@ -211,9 +212,9 @@ html, body {
 
 .pill {
   flex-shrink: 0;
-  background: var(--surface);
+  background: #f4f4f5;
   color: var(--text);
-  border: 1px solid var(--border);
+  border: 1px solid transparent;
   padding: 9px 16px;
   border-radius: 999px;
   font-size: 13px;
@@ -226,17 +227,18 @@ html, body {
 .pill.active {
   background: var(--black);
   color: #fff;
-  border-color: var(--black);
 }
 
-/* Seção de cada Categoria / Arara */
+/* Seção de cada Categoria */
 .category-section {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 18px 14px 22px;
+  padding: 20px 0 34px;
+  border-bottom: 1px solid #eeeeee;
   margin-bottom: 24px;
   scroll-margin-top: 115px;
+}
+
+.category-section:last-child {
+  border-bottom: none;
 }
 
 .section-header {
@@ -244,13 +246,13 @@ html, body {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  margin-bottom: 14px;
-  padding: 0 4px;
+  margin-bottom: 18px;
 }
 
 .section-header h2 {
   font-size: 20px;
   font-weight: 800;
+  letter-spacing: -0.3px;
 }
 
 .section-header p {
@@ -260,17 +262,17 @@ html, body {
 
 .rack-controls {
   display: flex;
-  gap: 6px;
+  gap: 8px;
 }
 
 .rack-arrow {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border-radius: 999px;
   border: 1px solid var(--border);
-  background: var(--bg);
+  background: #fff;
   color: var(--black);
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 700;
   cursor: pointer;
   display: inline-flex;
@@ -282,153 +284,203 @@ html, body {
 .rack-arrow:hover {
   background: var(--black);
   color: #fff;
+  border-color: var(--black);
 }
 
-/* Barra horizontal da Arara (estilo closet/carrossel com foco no item central/ativo) */
-.rack-wrapper {
+/* ARARA ESTILO REFERÊNCIA (SEM CAIXA/BORDA AO REDOR DA PEÇA) */
+.rack-stage {
   position: relative;
-  border-radius: 16px;
-  background: linear-gradient(180deg, #f3f3f5 0%, #fafafa 100%);
-  border: 1px solid #ececef;
-  padding: 16px 10px;
+  background: var(--rack-bg);
+  border-radius: 20px;
+  padding: 24px 0 28px;
+  overflow: hidden;
 }
 
-/* Linha superior simulando varal/arara */
-.rack-rail {
+/* Barra horizontal da arara */
+.rack-bar {
+  position: relative;
   height: 3px;
-  background: #d4d4d8;
-  border-radius: 999px;
-  margin: 0 12px 14px;
-  position: relative;
+  background: linear-gradient(90deg, transparent 0%, #c4c4c9 15%, #c4c4c9 85%, transparent 100%);
+  margin: 0 20px;
 }
 
 .rack-track {
   display: flex;
-  gap: 14px;
+  align-items: flex-start;
+  gap: 20px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
-  padding: 6px 24px 12px;
-  scrollbar-width: thin;
+  padding: 0 36px 14px;
+  scrollbar-width: none;
 }
 
-.rack-card {
+.rack-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Cada peça pendurada solta na arara */
+.hanger-item {
   position: relative;
-  flex: 0 0 220px;
+  flex: 0 0 175px;
   scroll-snap-align: center;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  opacity: 0.78;
-  transform: scale(0.96);
-  transition: transform 0.25s ease, opacity 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-}
-
-.rack-card.focused,
-.rack-card:hover {
-  opacity: 1;
-  transform: scale(1);
-  border-color: var(--black);
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.08);
-}
-
-/* Gancho superior de cabide */
-.rack-hanger {
-  width: 18px;
-  height: 10px;
-  border: 2px solid #9ca3af;
-  border-bottom: none;
-  border-radius: 10px 10px 0 0;
-  margin: -16px auto 6px;
-}
-
-.card-clickable {
-  cursor: pointer;
-}
-
-.img {
-  height: 142px;
-  border-radius: 12px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  font-size: 46px;
-  margin-bottom: 10px;
+  text-align: center;
+  cursor: pointer;
+  transform-origin: top center;
+  transform: translateY(-2px) scale(0.92);
+  filter: blur(0.35px);
+  opacity: 0.72;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, filter 0.3s ease;
+}
+
+.hanger-item.active,
+.hanger-item:hover {
+  transform: translateY(2px) scale(1.08);
+  filter: blur(0);
+  opacity: 1;
+  z-index: 5;
+}
+
+/* Gancho do cabide encaixado na barra da arara */
+.hanger-hook {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #71717a;
+  border-bottom: none;
+  border-radius: 12px 12px 0 0;
+  margin-top: -15px;
   position: relative;
 }
 
-.img.black { background: #141416; color: #fff; }
-.img.white { background: #ececee; color: #111; }
-.img.grey  { background: #71717a; color: #fff; }
-.img.green { background: #4d5d36; color: #fff; }
-.img.navy  { background: #1e293b; color: #fff; }
-.img.sand  { background: #d6cbb8; color: #111; }
-
-.badge {
+.hanger-hook::after {
+  content: "";
   position: absolute;
-  top: 8px;
-  left: 8px;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 2px;
+  background: #71717a;
+  border-radius: 999px;
+}
+
+/* Silhueta limpa da roupa (sem retângulo/card em volta) */
+.garment-visual {
+  width: 145px;
+  height: 165px;
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+.hanger-item.active .garment-visual,
+.hanger-item:hover .garment-visual {
+  animation: gentleSway 1.6s ease-in-out;
+}
+
+@keyframes gentleSway {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(-2.2deg); }
+  65% { transform: rotate(1.8deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.garment-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.14));
+}
+
+.promo-tag-floating {
+  position: absolute;
+  top: 4px;
+  right: 4px;
   background: var(--red);
   color: #fff;
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 9px;
+  font-weight: 800;
   padding: 3px 7px;
   border-radius: 999px;
-  z-index: 2;
+  letter-spacing: 0.4px;
 }
 
-.card-title {
-  font-size: 14px;
-  font-weight: 700;
-  margin-bottom: 2px;
+/* Informações abaixo da peça solta */
+.garment-meta {
+  margin-top: 8px;
+  width: 100%;
 }
 
-.card-sub {
+.garment-name {
   font-size: 11px;
-  color: var(--muted);
-  margin-bottom: 8px;
-}
-
-.price-box {
-  margin-bottom: 8px;
-}
-
-.old {
-  display: block;
-  text-decoration: line-through;
-  color: #999;
-  font-size: 11px;
-}
-
-.price {
   font-weight: 800;
-  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--black);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.garment-price-wrap {
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.garment-old {
+  font-size: 10px;
+  color: #9ca3af;
+  text-decoration: line-through;
+}
+
+.garment-price {
+  font-size: 13px;
+  font-weight: 800;
   color: var(--black);
 }
 
-.card-sizes {
-  display: flex;
-  gap: 4px;
-  margin-bottom: 8px;
+/* Controles compactos que aparecem/destacam na peça ativa ou no hover */
+.garment-actions {
+  margin-top: 8px;
+  opacity: 0.45;
+  transition: opacity 0.25s ease;
+  width: 100%;
+  max-width: 152px;
 }
 
-.card-sizes button {
+.hanger-item.active .garment-actions,
+.hanger-item:hover .garment-actions {
+  opacity: 1;
+}
+
+.mini-sizes {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 6px;
+}
+
+.mini-sizes button {
   flex: 1;
-  padding: 5px 0;
-  font-size: 11px;
+  padding: 4px 0;
+  font-size: 10px;
   font-weight: 700;
-  border: 1px solid var(--border);
-  background: #fff;
-  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #d4d4d8;
+  border-radius: 5px;
+  color: var(--black);
   cursor: pointer;
 }
 
-.card-sizes button.active {
+.mini-sizes button.active {
   background: var(--black);
   color: #fff;
   border-color: var(--black);
@@ -440,20 +492,24 @@ html, body {
   align-items: center;
   justify-content: center;
   width: 100%;
-  padding: 11px 14px;
+  padding: 10px 12px;
   border: none;
-  border-radius: 10px;
-  font-size: 12px;
+  border-radius: 9px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.4px;
   cursor: pointer;
   transition: 0.2s;
 }
 
+.btn-sm {
+  padding: 7px 10px;
+  font-size: 11px;
+}
+
 .btn-black { background: var(--black); color: #fff; }
 .btn-black:hover { background: #27272a; }
 .btn-white { background: #fff; color: var(--black); }
-.btn-white:hover { background: #f4f4f5; }
 .btn-outline-white {
   background: transparent;
   color: #fff;
@@ -475,46 +531,44 @@ html, body {
 }
 
 .product-detail {
-  background: var(--surface);
+  background: #fafafa;
   border: 1px solid var(--border);
   border-radius: 20px;
-  padding: 16px;
+  padding: 20px;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 20px;
+  gap: 24px;
 }
 
-.img-big {
-  height: 270px;
+.detail-visual {
+  height: 290px;
   border-radius: 16px;
+  background: #f4f4f5;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  padding: 20px;
 }
 
-.img-big.black { background: #141416; color: #fff; }
-.img-big.white { background: #ececee; color: #111; }
-.img-big.grey  { background: #71717a; color: #fff; }
-.img-big.green { background: #4d5d36; color: #fff; }
-.img-big.navy  { background: #1e293b; color: #fff; }
-.img-big.sand  { background: #d6cbb8; color: #111; }
-
-.shirt-icon { font-size: 88px; }
+.detail-visual .garment-svg {
+  width: 190px;
+  height: 210px;
+}
 
 .color-tag {
-  margin-top: 10px;
+  margin-top: 8px;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 2px;
-  opacity: 0.8;
+  color: var(--muted);
 }
 
 .detail-tag {
   display: inline-block;
   font-size: 11px;
   font-weight: 700;
-  background: #f0f0f2;
+  background: #ececee;
   padding: 4px 10px;
   border-radius: 999px;
   margin-bottom: 8px;
@@ -522,7 +576,8 @@ html, body {
 
 .detail-info h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; }
 .rating { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
-.price.big { font-size: 26px; }
+.price.big { font-size: 26px; font-weight: 800; }
+.old.big-old { font-size: 15px; text-decoration: line-through; color: #9ca3af; margin-right: 8px; }
 .detail-desc { font-size: 14px; color: var(--muted); margin: 12px 0 18px; }
 
 .size-header {
@@ -534,7 +589,6 @@ html, body {
 }
 
 .size-guide { color: var(--muted); font-weight: 400; }
-
 .sizes { display: flex; gap: 8px; margin-bottom: 18px; }
 .sizes button {
   flex: 1;
@@ -557,7 +611,7 @@ html, body {
 .cart-layout { display: grid; grid-template-columns: 1fr; gap: 20px; }
 
 .cart-item {
-  background: var(--surface);
+  background: #fafafa;
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 12px;
@@ -568,22 +622,20 @@ html, body {
 }
 
 .cart-thumb {
-  width: 52px;
-  height: 52px;
+  width: 56px;
+  height: 62px;
   border-radius: 10px;
+  background: #f0f0f2;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 24px;
   flex-shrink: 0;
 }
 
-.cart-thumb.black { background: #141416; color: #fff; }
-.cart-thumb.white { background: #ececee; color: #111; }
-.cart-thumb.grey  { background: #71717a; color: #fff; }
-.cart-thumb.green { background: #4d5d36; color: #fff; }
-.cart-thumb.navy  { background: #1e293b; color: #fff; }
-.cart-thumb.sand  { background: #d6cbb8; color: #111; }
+.cart-thumb .garment-svg {
+  width: 44px;
+  height: 48px;
+}
 
 .cart-item-info { flex: 1; min-width: 0; }
 .cart-item-info strong { display: block; font-size: 14px; }
@@ -596,6 +648,7 @@ html, body {
   border-radius: 8px;
   margin-top: 8px;
   overflow: hidden;
+  background: #fff;
 }
 
 .qty-controls button {
@@ -612,7 +665,7 @@ html, body {
 .remove-btn {
   background: none;
   border: none;
-  color: #999;
+  color: #9ca3af;
   font-size: 18px;
   cursor: pointer;
   padding: 4px;
@@ -620,7 +673,7 @@ html, body {
 .remove-btn:hover { color: var(--red); }
 
 .empty-cart {
-  background: var(--surface);
+  background: #fafafa;
   border: 1px dashed var(--border);
   border-radius: 16px;
   padding: 36px 16px;
@@ -629,7 +682,7 @@ html, body {
 }
 
 .cart-summary {
-  background: var(--surface);
+  background: #fafafa;
   border: 1px solid var(--border);
   border-radius: 16px;
   padding: 18px;
@@ -656,7 +709,7 @@ html, body {
 /* Sobre */
 .about-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
 .about-card {
-  background: var(--surface);
+  background: #fafafa;
   border: 1px solid var(--border);
   border-radius: 16px;
   padding: 20px;
@@ -727,10 +780,11 @@ html, body {
   .nav-link { flex: initial; padding: 8px 14px; font-size: 14px; }
   .cart-trigger { padding: 9px 15px; font-size: 13px; }
 
-  .category-section { padding: 24px; }
-  .category-section { scroll-margin-top: 85px; }
-
-  .rack-card { flex: 0 0 245px; }
+  .category-section { scroll-margin-top: 85px; padding: 26px 0 38px; }
+  .rack-stage { padding: 28px 0 34px; }
+  .rack-track { gap: 26px; padding: 0 60px 16px; justify-content: center; }
+  .hanger-item { flex: 0 0 195px; }
+  .garment-visual { width: 165px; height: 185px; }
 
   .hero { padding: 56px 40px; }
   .hero h1 { font-size: 40px; }
@@ -741,7 +795,8 @@ html, body {
 }
 
 @media (min-width: 1024px) {
-  .rack-card { flex: 0 0 260px; }
+  .hanger-item { flex: 0 0 210px; }
+  .garment-visual { width: 180px; height: 200px; }
 
   .product-detail {
     grid-template-columns: 1fr 1fr;
@@ -750,6 +805,7 @@ html, body {
     align-items: center;
   }
 
-  .img-big { height: 410px; }
+  .detail-visual { height: 390px; }
+  .detail-visual .garment-svg { width: 230px; height: 250px; }
   .cart-layout { grid-template-columns: 1.6fr 1fr; align-items: start; }
 }
