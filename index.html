@@ -68,7 +68,13 @@
       <button class="back-btn" onclick="showPage('home')">← Voltar para a loja</button>
 
       <div class="product-detail">
+        <div class="detail-visual-box">
         <div id="detailVisual" class="detail-visual"></div>
+        <div id="detailSideSwitch" class="detail-side-switch">
+          <button type="button" data-side="front" class="active" onclick="setDetailSide('front')">Frente</button>
+          <button type="button" data-side="back" onclick="setDetailSide('back')">Costas</button>
+        </div>
+      </div>
 
         <div class="detail-info">
           <span id="detailBadge" class="detail-tag">BÁSICA</span>
